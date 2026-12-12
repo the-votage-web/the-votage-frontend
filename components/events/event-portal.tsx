@@ -4,11 +4,22 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import ChatWidget from "@/components/ui/Chatwidget";
+import type { PortalEvent } from "@/lib/events/get-event";
 
 type FormState = "idle" | "busy" | "success" | "error";
 
-interface CheckinRegisterPortalProps {
+interface EventPortalProps {
+  event: PortalEvent;
   initialTab?: "checkin" | "register";
+}
+
+/** Converts "#ff8800" / accent to "r, g, b" for rgba() shadows. */
+function hexToRgb(hex: string) {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const n = parseInt(h, 16);
+  if (Number.isNaN(n) || h.length !== 6) return "255, 136, 0";
+  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
 }
 
 const REFERRAL_OPTIONS = [
@@ -25,9 +36,17 @@ const REFERRAL_OPTIONS = [
   "Other",
 ];
 
-export function CheckinRegisterPortal({
-  initialTab = "checkin",
-}: CheckinRegisterPortalProps) {
+export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps) {
+  const accent = event.accent;
+  const rgb = hexToRgb(accent);
+  const focusRing = `0 0 0 3px rgba(${rgb}, 0.18)`;
+  const accentShadow = `0 4px 14px rgba(${rgb}, 0.3)`;
+  const basePath = `/events/${event.slug}`;
+  const eventDetails = [
+    event.dateLabel && { icon: "📅", label: event.dateLabel },
+    event.timeLabel && { icon: "⏰", label: event.timeLabel },
+    event.location && { icon: "📍", label: event.location },
+  ].filter(Boolean) as { icon: string; label: string }[];
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -70,7 +89,7 @@ export function CheckinRegisterPortal({
       params.delete("tab");
     }
     const query = params.toString();
-    router.replace(query ? `/apostolic-shift/checkin?${query}` : "/apostolic-shift/checkin");
+    router.replace(query ? `${basePath}?${query}` : basePath);
   }
 
   // Handle Registration submit
@@ -86,7 +105,7 @@ export function CheckinRegisterPortal({
 
     if (!howDidYouHear) {
       setRegState("error");
-      setRegMessage("Please select how you heard about the program.");
+      setRegMessage("Please select how you heard about the event.");
       return;
     }
 
@@ -101,7 +120,7 @@ export function CheckinRegisterPortal({
     setIsDuplicate(false);
 
     try {
-      const res = await fetch("/api/apostolic-shift/register", {
+      const res = await fetch(`/api/events/${event.slug}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -121,7 +140,7 @@ export function CheckinRegisterPortal({
         setRegState("success");
         setIsDuplicate(false);
         setRegMessage(
-          data?.detail || "Registration successful! Welcome to Apostolic Shift 2026."
+          data?.detail || `Registration successful! Welcome to ${event.name}.`
         );
         setFullName("");
         setRegPhone("");
@@ -218,7 +237,7 @@ export function CheckinRegisterPortal({
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 6,
-                      background: "#f80",
+                      background: accent,
                       color: "#ffffff",
                       fontWeight: 700,
                       padding: "8px 16px",
@@ -226,7 +245,7 @@ export function CheckinRegisterPortal({
                       border: 0,
                       cursor: "pointer",
                       fontSize: 13,
-                      boxShadow: "0 4px 14px rgba(255, 136, 0, 0.3)",
+                      boxShadow: accentShadow,
                     }}
                     type="button"
                   >
@@ -242,13 +261,13 @@ export function CheckinRegisterPortal({
 
       <div style={{ maxWidth: 860, margin: "0 auto", position: "relative", zIndex: 1 }}>
         <Link
-          href="/apostolic-shift"
+          href={event.backHref}
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
             marginBottom: 16,
-            color: "#f80",
+            color: accent,
             textDecoration: "none",
             fontSize: 14,
             fontWeight: 600,
@@ -256,7 +275,7 @@ export function CheckinRegisterPortal({
           }}
         >
           <span aria-hidden="true">&larr;</span>
-          <span>Back to Apostolic Shift</span>
+          <span>{event.backLabel}</span>
         </Link>
 
         {/* Page Header */}
@@ -272,7 +291,7 @@ export function CheckinRegisterPortal({
               textTransform: "uppercase",
             }}
           >
-            Check-in & Registration
+            {event.name}
           </h1>
           <p
             style={{
@@ -285,8 +304,57 @@ export function CheckinRegisterPortal({
             }}
           >
             Already registered? Use the <strong>Check-in</strong> tab to mark your attendance.
-            Joining us for the conference? Use the <strong>Registration</strong> tab to save your seat.
+            Joining us? Use the <strong>Registration</strong> tab to save your seat.
           </p>
+          {event.description && (
+            <p
+              style={{
+                margin: "10px 0 0",
+                maxWidth: "65ch",
+                color: "#5c5854",
+                lineHeight: 1.5,
+                fontSize: "0.92rem",
+                fontFamily: "var(--font-poppins)",
+              }}
+            >
+              {event.description}
+            </p>
+          )}
+
+          {/* Event details */}
+          {eventDetails.length > 0 && (
+          <div
+            aria-label="Event details"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 8,
+              marginTop: 14,
+            }}
+          >
+            {eventDetails.map((item) => (
+              <span
+                key={item.label}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "7px 14px",
+                  borderRadius: 9999,
+                  background: `rgba(${rgb}, 0.08)`,
+                  border: `1px solid rgba(${rgb}, 0.25)`,
+                  color: "#242221",
+                  fontSize: "0.88rem",
+                  fontWeight: 600,
+                  fontFamily: "var(--font-poppins)",
+                }}
+              >
+                <span aria-hidden="true">{item.icon}</span>
+                <span>{item.label}</span>
+              </span>
+            ))}
+          </div>
+          )}
         </header>
 
         {/* Tab Switcher - Styled like the main Votage Register tabs */}
@@ -357,9 +425,9 @@ export function CheckinRegisterPortal({
           {activeTab === "checkin" ? (
             /* =================== CHECK-IN TAB: Conversational Message Bot =================== */
             <ChatWidget
-              apiUrl="/api/apostolic-shift/checkin"
-              title="Apostolic Shift Check-in Assistant"
-              welcomeMessage={`Hi! 👋 I'm here to help you check in for Apostolic Shift Conference 2026.\n\nPlease type your registered phone number to get started (e.g. 08012345678).\n\n`}
+              apiUrl={`/api/events/${event.slug}/checkin`}
+              title={`${event.name} Check-in`}
+              welcomeMessage={`Hi! 👋 I'm here to help you check in for ${event.name}.\n\nPlease type your registered phone number to get started (e.g. 08012345678).\n\n`}
               containerStyle={{
                 minHeight: "clamp(480px, 68dvh, 620px)",
                 height: "clamp(480px, 68dvh, 620px)",
@@ -431,8 +499,8 @@ export function CheckinRegisterPortal({
                   }}
                   onFocus={(e) => {
                     e.currentTarget.style.outline = "none";
-                    e.currentTarget.style.borderColor = "#f80";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
+                    e.currentTarget.style.borderColor = accent;
+                    e.currentTarget.style.boxShadow = focusRing;
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = "#b3a79b";
@@ -478,8 +546,8 @@ export function CheckinRegisterPortal({
                   }}
                   onFocus={(e) => {
                     e.currentTarget.style.outline = "none";
-                    e.currentTarget.style.borderColor = "#f80";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
+                    e.currentTarget.style.borderColor = accent;
+                    e.currentTarget.style.boxShadow = focusRing;
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = "#b3a79b";
@@ -526,8 +594,8 @@ export function CheckinRegisterPortal({
                     }}
                     onFocus={(e) => {
                       e.currentTarget.style.outline = "none";
-                      e.currentTarget.style.borderColor = "#f80";
-                      e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
+                      e.currentTarget.style.borderColor = accent;
+                      e.currentTarget.style.boxShadow = focusRing;
                     }}
                     onBlur={(e) => {
                       e.currentTarget.style.borderColor = "#b3a79b";
@@ -554,7 +622,7 @@ export function CheckinRegisterPortal({
                       alignItems: "center",
                     }}
                   >
-                    <svg fill="#f80" height="10" viewBox="0 0 12 10" width="12">
+                    <svg fill={accent} height="10" viewBox="0 0 12 10" width="12">
                       <path d="M6 10L0 0h12L6 10z" />
                     </svg>
                   </div>
@@ -598,8 +666,8 @@ export function CheckinRegisterPortal({
                   }}
                   onFocus={(e) => {
                     e.currentTarget.style.outline = "none";
-                    e.currentTarget.style.borderColor = "#f80";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
+                    e.currentTarget.style.borderColor = accent;
+                    e.currentTarget.style.boxShadow = focusRing;
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = "#b3a79b";
@@ -608,7 +676,7 @@ export function CheckinRegisterPortal({
                 />
               </label>
 
-              {/* Submit Button (Apostolic Shift circle arrow + SUBMIT pill design) */}
+              {/* Submit Button (circle arrow + SUBMIT pill design) */}
               <div style={{ paddingTop: 8 }}>
                 <button
                   type="submit"
@@ -638,10 +706,10 @@ export function CheckinRegisterPortal({
                       width: 52,
                       height: 52,
                       borderRadius: "50%",
-                      background: "#f80",
+                      background: accent,
                       alignItems: "center",
                       justifyContent: "center",
-                      boxShadow: "0 4px 14px rgba(255, 136, 0, 0.3)",
+                      boxShadow: accentShadow,
                       transition: "background 150ms ease",
                       flexShrink: 0,
                     }}
@@ -667,9 +735,9 @@ export function CheckinRegisterPortal({
                       alignItems: "center",
                       justifyContent: "center",
                       borderRadius: 9999,
-                      background: "#f80",
+                      background: accent,
                       padding: "0 36px",
-                      boxShadow: "0 4px 14px rgba(255, 136, 0, 0.3)",
+                      boxShadow: accentShadow,
                       transition: "background 150ms ease",
                     }}
                   >

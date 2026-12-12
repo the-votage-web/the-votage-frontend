@@ -1,0 +1,57 @@
+/**
+ * Shared event configuration.
+ *
+ * Event pages are driven by the events backend (votage-ai-assistant):
+ * create an event there (POST /api/events) and it is immediately available at
+ *   /events/<slug>                       → check-in + registration portal
+ *   /events/<slug>?tab=registration      → opens on the registration tab
+ *   /events/<slug>/register              → redirects to the registration tab
+ *
+ * No new page, component or API route is needed per event.
+ * EVENT_OVERRIDES is OPTIONAL — only add an entry to tweak presentation
+ * (accent colour, back link, a note like "8:00 AM prompt") or to provide
+ * fallback details if the backend is unreachable.
+ */
+
+export const EVENTS_API_BASE =
+  process.env.EVENTS_API_BASE ||
+  process.env.APOSTOLIC_SHIFT_API_BASE ||
+  "https://votage-ai-assistant.vercel.app";
+
+/** Time zone used to display event dates/times. */
+export const EVENTS_TIME_ZONE = "Africa/Lagos";
+
+export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export interface EventOverride {
+  /** Display name (falls back to backend `name`). */
+  name?: string;
+  /** Primary colour for buttons, focus rings, tabs. Default: Votage orange. */
+  accent?: string;
+  /** Where the "Back" link goes. Default: "/". */
+  backHref?: string;
+  backLabel?: string;
+  /** Overrides the formatted time, e.g. "8:00 AM prompt". */
+  timeLabel?: string;
+  /** Fallback ISO start date if the backend has none. */
+  startDate?: string;
+  location?: string;
+  description?: string;
+}
+
+export const EVENT_OVERRIDES: Record<string, EventOverride> = {
+  "recalibrate-leadership-summit-2027": {
+    name: "Recalibrate Leadership Summit 2027",
+    startDate: "2027-01-09T07:00:00Z", // 8:00 AM Lagos
+    timeLabel: "8:00 AM prompt",
+  },
+  "apostolic-shift-2026": {
+    name: "Apostolic Shift Conference 2026",
+    backHref: "/apostolic-shift",
+    backLabel: "Back to Apostolic Shift",
+  },
+  "my-relationship-conference": {
+    name: "My Relationship Conference (MRC)",
+    accent: "#000000",
+  },
+};
