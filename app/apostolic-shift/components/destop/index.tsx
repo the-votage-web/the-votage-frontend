@@ -92,7 +92,7 @@ function AkarIconsArrowRight() {
 
 function Frame24() {
   return (
-    <Link href="/apostolic-shift/checkin?tab=registration" className="group cursor-pointer flex gap-3 items-center justify-center py-2 px-4 hover:opacity-90 transition-all">
+    <Link href="/events/apostolic-shift-2026?tab=registration" className="group cursor-pointer flex gap-3 items-center justify-center py-2 px-4 hover:opacity-90 transition-all">
       <p className="font-['Poppins:SemiBold',sans-serif] leading-normal not-italic text-[14px] text-white whitespace-nowrap">
         Join us for a time of intense Prayer and Worship
       </p>
@@ -154,7 +154,7 @@ function NavigationBar() {
         </a>
         <Container />
         <Link
-          href="/apostolic-shift/checkin?tab=registration"
+          href="/events/apostolic-shift-2026?tab=registration"
           className="flex h-12.5 items-center justify-center rounded-full bg-[#f80] hover:bg-[#ff9500] px-8 font-['Poppins:Medium',sans-serif] text-[16px] text-white cursor-pointer transition-all shadow-lg hover:shadow-orange-500/25 active:scale-95"
           data-name="CTA"
         >
@@ -487,14 +487,14 @@ function Register() {
         <Frame33 />
         <div className="flex flex-col gap-4 items-start sm:items-center md:items-start shrink-0">
           <Link
-            href="/apostolic-shift/checkin?tab=registration"
+            href="/events/apostolic-shift-2026?tab=registration"
             className="inline-flex items-center justify-center gap-3 rounded-full bg-[#f80] hover:bg-[#ff9500] px-10 py-4 font-['Poppins:Medium',sans-serif] text-[17px] uppercase tracking-wider text-white shadow-lg shadow-orange-500/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>Register Now</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
           <Link
-            href="/apostolic-shift/checkin"
+            href="/events/apostolic-shift-2026"
             className="font-['Poppins:Regular',sans-serif] text-[14px] text-[#5c5854] hover:text-[#f80] transition-colors"
           >
             Already registered? <strong>Check in here &rarr;</strong>
@@ -1131,8 +1131,8 @@ function Container1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-['Arial:Regular',sans-serif] gap-4 h-38.5 items-start justify-center leading-[normal] min-w-px not-italic relative text-[16px] text-white whitespace-nowrap" data-name="Container">
       <a href="#about" className="relative shrink-0 hover:underline">About</a>
-      <Link href="/apostolic-shift/checkin?tab=registration" className="relative shrink-0 hover:underline">Register</Link>
-      <Link href="/apostolic-shift/checkin" className="relative shrink-0 hover:underline">Check-in</Link>
+      <Link href="/events/apostolic-shift-2026?tab=registration" className="relative shrink-0 hover:underline">Register</Link>
+      <Link href="/events/apostolic-shift-2026" className="relative shrink-0 hover:underline">Check-in</Link>
       <a href="#volunteer" className="relative shrink-0 hover:underline">Volunteer</a>
       <a href="#give" className="relative shrink-0 hover:underline">Give</a>
     </div>

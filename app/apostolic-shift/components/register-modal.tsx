@@ -61,7 +61,7 @@ export function RegisterModal({
     }
 
     try {
-      const res = await fetch("/api/apostolic-shift/register", {
+      const res = await fetch("/api/events/apostolic-shift-2026/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

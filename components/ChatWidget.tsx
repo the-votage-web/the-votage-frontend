@@ -14,9 +14,8 @@ export function ChatWidget() {
   const isAdmin = pathname?.startsWith('/admin')
   const isRegister = pathname?.startsWith('/register')
   const isApostolicShift = pathname?.startsWith('/apostolic-shift')
-  const isMrc = pathname?.startsWith('/mrc')
-  const isRecalibrate = pathname?.startsWith('/recalibrate-leadership-summit')
-  const shouldShowWidget = !isAdmin && !isRegister && !isApostolicShift && !isMrc && !isRecalibrate
+  const isEventPortal = pathname?.startsWith('/events/')
+  const shouldShowWidget = !isAdmin && !isRegister && !isApostolicShift && !isEventPortal
 
   const [isOpen, setIsOpen] = useState(false)
   const widgetRef = useRef<HTMLDivElement>(null)

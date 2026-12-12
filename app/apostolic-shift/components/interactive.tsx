@@ -306,7 +306,7 @@ export function RegistrationForm({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     if (duplicateCountdown === null) return;
     if (duplicateCountdown <= 0) {
-      window.location.href = `/apostolic-shift/checkin?phone=${encodeURIComponent(phone.trim())}`;
+      window.location.href = `/events/apostolic-shift-2026?phone=${encodeURIComponent(phone.trim())}`;
       return;
     }
     const timer = setTimeout(() => {
@@ -333,7 +333,7 @@ export function RegistrationForm({ compact = false }: { compact?: boolean }) {
     setDuplicateCountdown(null);
 
     try {
-      const response = await fetch("/api/apostolic-shift/register", {
+      const response = await fetch("/api/events/apostolic-shift-2026/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -515,7 +515,7 @@ export function RegistrationForm({ compact = false }: { compact?: boolean }) {
           {isDuplicate && (
             <div className="flex items-center gap-3 flex-wrap">
               <a
-                href={`/apostolic-shift/checkin?phone=${encodeURIComponent(phone.trim())}`}
+                href={`/events/apostolic-shift-2026?phone=${encodeURIComponent(phone.trim())}`}
                 className="inline-flex items-center gap-1.5 text-[13px] font-['Poppins:Medium',sans-serif] text-[#f80] underline hover:text-[#d43c00] transition-colors"
               >
                 Proceed to Check-in Now →
