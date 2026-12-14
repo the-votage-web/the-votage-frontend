@@ -32,6 +32,14 @@ export async function POST(
         ""
     ).trim();
 
+    const email = String(body.email || "").trim().toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { detail: "Please enter a valid email address, or leave it blank." },
+        { status: 422 }
+      );
+    }
+
     if (!fullName || !phoneNumber) {
       return NextResponse.json(
         { detail: "Full name and phone number are required." },
@@ -53,9 +61,25 @@ export async function POST(
     }
     if (!country) country = "Nigeria";
 
+    // Optional event-specific answers, e.g. { attend_day_2: true }
+    let responses: Record<string, string | number | boolean> | undefined;
+    if (body.responses && typeof body.responses === "object" && !Array.isArray(body.responses)) {
+      const clean: Record<string, string | number | boolean> = {};
+      for (const [key, value] of Object.entries(body.responses as Record<string, unknown>).slice(0, 20)) {
+        if (!/^[a-z0-9_]{1,40}$/.test(key)) continue;
+        if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) {
+          clean[key] = value;
+        } else if (typeof value === "string" && value.trim()) {
+          clean[key] = value.trim().slice(0, 200);
+        }
+      }
+      if (Object.keys(clean).length) responses = clean;
+    }
+
     const payload = {
       full_name: fullName,
       phone_number: phoneNumber,
+      ...(email ? { email } : {}),
       state_country: stateCountry,
       heard_about_us: heardAboutUs,
       country_and_state: stateCountry,
@@ -63,6 +87,7 @@ export async function POST(
       state: state || country,
       how_did_you_hear: heardAboutUs,
       referral_source: heardAboutUs,
+      ...(responses ? { responses } : {}),
     };
 
     const upstream = await fetch(`${EVENTS_API_BASE}/api/events/${slug}/register`, {

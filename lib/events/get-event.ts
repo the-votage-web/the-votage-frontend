@@ -1,5 +1,6 @@
 // Server-side only: used by app/events/[slug] pages.
 import {
+  type RegistrationQuestion,
   EVENTS_API_BASE,
   EVENTS_TIME_ZONE,
   EVENT_OVERRIDES,
@@ -26,6 +27,7 @@ export interface PortalEvent {
   accent: string;
   backHref: string;
   backLabel: string;
+  registrationQuestions: RegistrationQuestion[];
 }
 
 async function fetchBackendEvent(slug: string): Promise<BackendEvent | null> {
@@ -86,5 +88,6 @@ export async function getPortalEvent(slug: string): Promise<PortalEvent | null> 
     accent: override?.accent || "#ff8800",
     backHref: override?.backHref || "/",
     backLabel: override?.backLabel || "Back to Home",
+    registrationQuestions: override?.registrationQuestions ?? [],
   };
 }
