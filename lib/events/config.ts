@@ -23,6 +23,16 @@ export const EVENTS_TIME_ZONE = "Africa/Lagos";
 
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/** A yes/no checkbox shown on the registration form, e.g. "Attend Day 2". */
+export interface RegistrationQuestion {
+  /** Key saved in the participant's `responses`, lowercase letters, digits and _ only. */
+  id: string;
+  /** Checkbox text. */
+  label: string;
+  /** Optional heading above the checkbox. */
+  question?: string;
+}
+
 export interface EventOverride {
   /** Display name (falls back to backend `name`). */
   name?: string;
@@ -37,6 +47,8 @@ export interface EventOverride {
   startDate?: string;
   location?: string;
   description?: string;
+  /** Extra yes/no checkboxes for this event's registration form. */
+  registrationQuestions?: RegistrationQuestion[];
 }
 
 export const EVENT_OVERRIDES: Record<string, EventOverride> = {
@@ -44,6 +56,13 @@ export const EVENT_OVERRIDES: Record<string, EventOverride> = {
     name: "Recalibrate Leadership Summit 2027",
     startDate: "2027-01-09T07:00:00Z", // 8:00 AM Lagos
     timeLabel: "8:00 AM prompt",
+    registrationQuestions: [
+      {
+        id: "attend_day_2",
+        question: "Will you attend Day 2?",
+        label: "Yes, I'd like to attend Day 2",
+      },
+    ],
   },
   "apostolic-shift-2026": {
     name: "Apostolic Shift Conference 2026",

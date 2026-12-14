@@ -55,6 +55,8 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
   // Registration state
   const [fullName, setFullName] = useState("");
   const [regPhone, setRegPhone] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [answers, setAnswers] = useState<Record<string, boolean>>({});
   const [howDidYouHear, setHowDidYouHear] = useState("");
   const [countryAndState, setCountryAndState] = useState("");
   const [regState, setRegState] = useState<FormState>("idle");
@@ -103,6 +105,13 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
       return;
     }
 
+    const trimmedEmail = regEmail.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setRegState("error");
+      setRegMessage("Please enter a valid email address, or leave it blank.");
+      return;
+    }
+
     if (!howDidYouHear) {
       setRegState("error");
       setRegMessage("Please select how you heard about the event.");
@@ -126,8 +135,17 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
         body: JSON.stringify({
           full_name: fullName.trim(),
           phone_number: regPhone.trim(),
+          ...(trimmedEmail ? { email: trimmedEmail } : {}),
           heard_about_us: howDidYouHear,
           state_country: countryAndState.trim(),
+          ...(event.registrationQuestions.length > 0
+            ? {
+                // Every question is sent, so an unticked box is saved as an explicit "no".
+                responses: Object.fromEntries(
+                  event.registrationQuestions.map((q) => [q.id, Boolean(answers[q.id])])
+                ),
+              }
+            : {}),
         }),
       });
 
@@ -144,8 +162,10 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
         );
         setFullName("");
         setRegPhone("");
+        setRegEmail("");
         setHowDidYouHear("");
         setCountryAndState("");
+        setAnswers({});
       } else if (res.status === 409) {
         setRegState("error");
         setIsDuplicate(true);
@@ -556,7 +576,55 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
                 />
               </label>
 
-              {/* 3. How did you hear about the program (ONLY dropdown) */}
+              {/* 3. Email (optional) */}
+              <label style={{ display: "grid", gap: 7 }}>
+                <span
+                  style={{
+                    fontSize: "0.88rem",
+                    fontWeight: 700,
+                    color: "#242221",
+                    fontFamily: "var(--font-poppins)",
+                  }}
+                >
+                  Email{" "}
+                  <span style={{ fontWeight: 500, color: "#6c655e" }}>(optional)</span>
+                </span>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  value={regEmail}
+                  onChange={(e) => {
+                    setRegEmail(e.target.value);
+                    if (regState === "error") {
+                      setRegState("idle");
+                      setRegMessage("");
+                    }
+                  }}
+                  placeholder="e.g. john@example.com"
+                  style={{
+                    width: "100%",
+                    border: "1px solid #b3a79b",
+                    background: "#fafafa",
+                    borderRadius: 11,
+                    padding: "12px 14px",
+                    fontSize: "0.95rem",
+                    color: "#000000",
+                    fontFamily: "var(--font-poppins)",
+                    transition: "border-color 140ms ease, box-shadow 140ms ease",
+                  }}
+                  onFocus={(e) => {
+                    e.currentTarget.style.outline = "none";
+                    e.currentTarget.style.borderColor = accent;
+                    e.currentTarget.style.boxShadow = focusRing;
+                  }}
+                  onBlur={(e) => {
+                    e.currentTarget.style.borderColor = "#b3a79b";
+                    e.currentTarget.style.boxShadow = "none";
+                  }}
+                />
+              </label>
+
+              {/* 4. How did you hear about us */}
               <label style={{ display: "grid", gap: 7 }}>
                 <span
                   style={{
@@ -629,7 +697,7 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
                 </div>
               </label>
 
-              {/* 4. Country and state (One input field typed by user) */}
+              {/* 5. Country and state */}
               <label style={{ display: "grid", gap: 7 }}>
                 <span
                   style={{
@@ -675,6 +743,70 @@ export function EventPortal({ event, initialTab = "checkin" }: EventPortalProps)
                   }}
                 />
               </label>
+
+              {/* 6. Event-specific yes/no questions (configured in lib/events/config.ts) */}
+              {event.registrationQuestions.map((q) => {
+                const checked = Boolean(answers[q.id]);
+                return (
+                  <fieldset
+                    key={q.id}
+                    style={{ border: 0, margin: 0, padding: 0, display: "grid", gap: 7 }}
+                  >
+                    {q.question && (
+                      <legend
+                        style={{
+                          padding: 0,
+                          marginBottom: 7,
+                          fontSize: "0.88rem",
+                          fontWeight: 700,
+                          color: "#242221",
+                          fontFamily: "var(--font-poppins)",
+                        }}
+                      >
+                        {q.question}
+                      </legend>
+                    )}
+                    <label
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 12,
+                        cursor: "pointer",
+                        border: `1px solid ${checked ? accent : "#b3a79b"}`,
+                        background: checked ? `rgba(${rgb}, 0.06)` : "#fafafa",
+                        borderRadius: 11,
+                        padding: "12px 14px",
+                        transition: "border-color 140ms ease, background 140ms ease",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) =>
+                          setAnswers((prev) => ({ ...prev, [q.id]: e.target.checked }))
+                        }
+                        style={{
+                          width: 20,
+                          height: 20,
+                          margin: 0,
+                          flexShrink: 0,
+                          accentColor: accent,
+                          cursor: "pointer",
+                        }}
+                      />
+                      <span
+                        style={{
+                          fontSize: "0.95rem",
+                          color: "#242221",
+                          fontFamily: "var(--font-poppins)",
+                        }}
+                      >
+                        {q.label}
+                      </span>
+                    </label>
+                  </fieldset>
+                );
+              })}
 
               {/* Submit Button (circle arrow + SUBMIT pill design) */}
               <div style={{ paddingTop: 8 }}>
