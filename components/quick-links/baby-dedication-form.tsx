@@ -219,8 +219,7 @@ export function BabyDedicationForm() {
 
     try {
       const accessKey =
-        process.env.NEXT_PUBLIC_BABY_DEDICATION_WEB3FORMS_KEY ||
-        '7e42e5f4-a722-4986-bd49-f7c1e576145b';
+        process.env.NEXT_PUBLIC_APOSTOLIC_WEB3FORMS_KEY || '';
 
       // Format readable date
       const formatReadableDate = (dateStr: string) => {
@@ -255,29 +254,17 @@ export function BabyDedicationForm() {
       submitData.append('access_key', accessKey);
       submitData.append(
         'subject',
-        `Baby Dedication Request: ${formData.babyName} (${formData.connect})`
+        `👶 Baby Dedication Request: ${formData.babyName} (${formData.connect})`
       );
-      submitData.append('from_name', 'The Votage Church - Pastoral Care');
+      submitData.append('from_name', 'The VOTAGE Church (Pastoral Care)');
       submitData.append('replyto', formData.parentEmail);
 
       submitData.append('Service Requested', 'Baby Dedication');
-
-      // 1. Baby Details
-      submitData.append(
-        '[ 1. BABY DETAILS ]',
-        '────────────────────────────────'
-      );
       submitData.append("Baby's Full Name", formData.babyName);
       submitData.append("Baby's Gender", formData.babyGender);
       submitData.append(
         "Baby's Date of Birth",
         formatReadableDate(formData.babyDob)
-      );
-
-      // 2. Parents' Details
-      submitData.append(
-        "[ 2. PARENTS' INFORMATION ]",
-        '────────────────────────────────'
       );
       submitData.append(
         "Father's Full Name",
@@ -290,26 +277,22 @@ export function BabyDedicationForm() {
       );
       submitData.append("Mother's Phone Number", formData.motherPhone || 'N/A');
       submitData.append("Parent's Email Address", formData.parentEmail);
-
-      // 3. Connect & Leadership
-      submitData.append(
-        '[ 3. CHURCH CONNECT & LEADERSHIP ]',
-        '────────────────────────────────'
-      );
       submitData.append('Connect Group', formData.connect);
       submitData.append("Connect Leader's Name", leader);
       submitData.append(
         "Connect Leader's Phone Number",
         formData.cellLeaderPhone || 'N/A'
       );
-
-      // 4. Submission Metadata
       submitData.append(
-        '[ 4. SUBMISSION INFO ]',
-        '────────────────────────────────'
+        'Why You Received This',
+        'A member submitted a Baby Dedication request form on The VOTAGE website.'
       );
       submitData.append(
-        'Submission Timestamp',
+        'Action Required',
+        `Please contact the parents (${formData.parentEmail} / ${formData.fatherPhone}) to confirm the dedication service date and preparation.`
+      );
+      submitData.append(
+        'Submitted At',
         new Date().toLocaleString('en-US', {
           dateStyle: 'full',
           timeStyle: 'short',
@@ -427,7 +410,7 @@ export function BabyDedicationForm() {
           <label className="block text-xs font-semibold text-gray-800 mb-1.5">
             Father&apos;s Name <span className="text-red-500 font-bold">*</span>
           </label>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <input
                 type="text"
@@ -466,7 +449,7 @@ export function BabyDedicationForm() {
           <label className="block text-xs font-semibold text-gray-800 mb-1.5">
             Mother&apos;s Name <span className="text-red-500 font-bold">*</span>
           </label>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <input
                 type="text"
@@ -666,7 +649,7 @@ export function BabyDedicationForm() {
           <label className="block text-xs font-semibold text-gray-800 mb-1.5">
             Connect Leader&apos;s Name
           </label>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <input
                 type="text"

@@ -111,8 +111,7 @@ export function NamingCeremonyForm() {
 
     try {
       const accessKey =
-        process.env.NEXT_PUBLIC_BABY_DEDICATION_WEB3FORMS_KEY ||
-        '7e42e5f4-a722-4986-bd49-f7c1e576145b';
+        process.env.NEXT_PUBLIC_APOSTOLIC_WEB3FORMS_KEY || '';
 
       // Format readable date
       const formatReadableDate = (dateStr: string) => {
@@ -147,51 +146,35 @@ export function NamingCeremonyForm() {
       submitData.append('access_key', accessKey);
       submitData.append(
         'subject',
-        `Naming Ceremony Request: ${formData.parentName} (${formData.connect})`
+        `🍼 Naming Ceremony Request: ${formData.parentName} (${formData.connect})`
       );
-      submitData.append('from_name', 'The Votage Church - Pastoral Care');
+      submitData.append('from_name', 'The VOTAGE Church (Pastoral Care)');
       submitData.append('replyto', formData.email);
 
       submitData.append('Service Requested', 'Naming Ceremony');
-
-      // 1. Ceremony Details
-      submitData.append(
-        '[ 1. CEREMONY DETAILS ]',
-        '────────────────────────────────'
-      );
       submitData.append(
         'Date of Ceremony',
         formatReadableDate(formData.ceremonyDate)
       );
-
-      // 2. Parent Information
-      submitData.append(
-        '[ 2. PARENT INFORMATION ]',
-        '────────────────────────────────'
-      );
       submitData.append("Parent's Full Name", formData.parentName);
       submitData.append("Parent's Phone Number", formData.parentPhone);
       submitData.append('Parent Email Address', formData.email);
-
-      // 3. Connect & Leadership
-      submitData.append(
-        '[ 3. CHURCH CONNECT & LEADERSHIP ]',
-        '────────────────────────────────'
-      );
       submitData.append('Connect Group', formData.connect);
       submitData.append("Connect Leader's Name", leaderName);
       submitData.append(
         "Connect Leader's Phone Number",
         formData.leaderPhone || 'N/A'
       );
-
-      // 4. Submission Metadata
       submitData.append(
-        '[ 4. SUBMISSION INFO ]',
-        '────────────────────────────────'
+        'Why You Received This',
+        'A member submitted a Naming Ceremony booking form on The VOTAGE website.'
       );
       submitData.append(
-        'Submission Timestamp',
+        'Action Required',
+        `Please contact the parent (${formData.email} / ${formData.parentPhone}) to confirm the ceremony schedule and pastoral officiant assignment.`
+      );
+      submitData.append(
+        'Submitted At',
         new Date().toLocaleString('en-US', {
           dateStyle: 'full',
           timeStyle: 'short',
@@ -381,7 +364,7 @@ export function NamingCeremonyForm() {
           <label className="block text-xs font-semibold text-gray-800 mb-1.5">
             Connect Leader&apos;s Name
           </label>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <input
                 type="text"
