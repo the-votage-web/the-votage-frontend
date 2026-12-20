@@ -131,7 +131,7 @@ export function VolunteerForm({ compact = false }: { compact?: boolean }) {
       const data = (await response.json().catch(() => null)) as { success?: boolean; message?: string } | null;
       if (response.ok && data?.success) {
         setState("success");
-        setMessage("You have been signed up — a team lead will reach out to confirm your role.");
+        setMessage("You have been signed up — a team lead will reach out to confirm your interest.");
         setFullName("");
         setPhone("");
         setRoles([]);
