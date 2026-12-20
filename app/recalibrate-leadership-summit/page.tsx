@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function RecalibrateLeadershipSummitPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: "100dvh", background: "#fffaf7" }} />}>
+    <Suspense fallback={<div style={{ minHeight: "100dvh", background: "#012093" }} />}>
       <RecalibrateCheckinRegisterPortal initialTab="checkin" />
     </Suspense>
   );

@@ -11,11 +11,6 @@ interface RecalibrateCheckinRegisterPortalProps {
   initialTab?: "checkin" | "register";
 }
 
-const EVENT_DETAILS = [
-  { icon: "📅", label: "Saturday, 9th January 2027" },
-  { icon: "⏰", label: "8:00 AM prompt" },
-];
-
 const REFERRAL_OPTIONS = [
   "Friend or Family",
   "Invited by Someone",
@@ -151,246 +146,77 @@ export function RecalibrateCheckinRegisterPortal({
   }
 
   return (
-    <main
-      style={{
-        minHeight: "100dvh",
-        padding: "36px 14px 48px",
-        position: "relative",
-        overflow: "hidden",
-        background: "#fffaf7",
-      }}
-    >
-      {/* Alert Banner for Registration */}
+    <main id="portal" className="rls-main">
+      {/* Success Banner */}
       {activeTab === "register" && regMessage && regState === "success" && (
-        <div
-          role="alert"
-          style={{
-            position: "fixed",
-            top: 16,
-            left: "50%",
-            transform: "translateX(-50%)",
-            zIndex: 60,
-            minWidth: "min(560px, calc(100vw - 24px))",
-            maxWidth: "calc(100vw - 24px)",
-            borderRadius: 14,
-            padding: "14px 18px",
-            fontSize: 14,
-            fontWeight: 700,
-            color: "#0f5132",
-            background: "#d1e7dd",
-            border: "1px solid #badbcc",
-            boxShadow: "0 10px 28px rgba(0, 0, 0, 0.14)",
-          }}
-        >
+        <div role="alert" className="rls-banner rls-banner--success">
           {regMessage}
         </div>
       )}
 
+      {/* Error / Duplicate Banner */}
       {activeTab === "register" && regMessage && regState === "error" && (
-        <div
-          role="alert"
-          style={{
-            position: "fixed",
-            top: 16,
-            left: "50%",
-            transform: "translateX(-50%)",
-            zIndex: 60,
-            minWidth: "min(560px, calc(100vw - 24px))",
-            maxWidth: "calc(100vw - 24px)",
-            borderRadius: 14,
-            padding: "16px 20px",
-            fontSize: 14,
-            fontWeight: 500,
-            color: "#842029",
-            background: "#fff5f5",
-            border: "1px solid #f5c2c7",
-            boxShadow: "0 14px 32px rgba(0, 0, 0, 0.14)",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-            <span style={{ fontSize: 20 }}>{isDuplicate ? "📋" : "⚠️"}</span>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 4, color: "#842029" }}>
-                {isDuplicate ? "Already Registered" : "Registration Notice"}
-              </div>
-              <div style={{ color: "#58151c", lineHeight: 1.45 }}>{regMessage}</div>
-
-              {isDuplicate && (
-                <div style={{ marginTop: 12 }}>
-                  <button
-                    onClick={() => switchTab("checkin")}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      background: "#f80",
-                      color: "#ffffff",
-                      fontWeight: 700,
-                      padding: "8px 16px",
-                      borderRadius: 24,
-                      border: 0,
-                      cursor: "pointer",
-                      fontSize: 13,
-                      boxShadow: "0 4px 14px rgba(255, 136, 0, 0.3)",
-                    }}
-                    type="button"
-                  >
-                    <span>Go to Check-in</span>
-                    <span aria-hidden="true">&rarr;</span>
-                  </button>
-                </div>
-              )}
+        <div role="alert" className="rls-banner rls-banner--error">
+          <span className="rls-banner__icon" aria-hidden="true">
+            {isDuplicate ? "📋" : "⚠️"}
+          </span>
+          <div className="rls-banner__content">
+            <div className="rls-banner__title">
+              {isDuplicate ? "Already Registered" : "Registration Notice"}
             </div>
+            <div className="rls-banner__body">{regMessage}</div>
+
+            {isDuplicate && (
+              <button
+                className="rls-banner__action"
+                onClick={() => switchTab("checkin")}
+                type="button"
+              >
+                <span>Go to Check-in</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            )}
           </div>
         </div>
       )}
 
-      <div style={{ maxWidth: 860, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <Link
-          href="/"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            marginBottom: 16,
-            color: "#f80",
-            textDecoration: "none",
-            fontSize: 14,
-            fontWeight: 600,
-            fontFamily: "var(--font-poppins)",
-          }}
-        >
+      <div className="rls-shell">
+        <Link href="/" className="rls-back">
           <span aria-hidden="true">&larr;</span>
           <span>Back to Home</span>
         </Link>
 
-        {/* Page Header */}
-        <header style={{ marginBottom: 20 }}>
-          <h1
-            style={{
-              margin: 0,
-              fontSize: "clamp(1.7rem, 1.2rem + 1.8vw, 2.45rem)",
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-              color: "#242221",
-              fontFamily: "var(--font-copperplate-bold)",
-              textTransform: "uppercase",
-            }}
-          >
-            Recalibrate Leadership Summit 2027
-          </h1>
-          <p
-            style={{
-              margin: "10px 0 0",
-              maxWidth: "65ch",
-              color: "#5c5854",
-              lineHeight: 1.5,
-              fontSize: "0.97rem",
-              fontFamily: "var(--font-poppins)",
-            }}
-          >
+        <header className="rls-portal-head">
+          <p className="rls-eyebrow">The Executive Forum &middot; 09 January 2027</p>
+          <h2 className="rls-portal-title">Check-in &amp; Registration</h2>
+          <p className="rls-portal-lead">
             Already registered? Use the <strong>Check-in</strong> tab to mark your attendance.
             Joining us for the summit? Use the <strong>Registration</strong> tab to save your seat.
           </p>
-          {/* Event details */}
-          <div
-            aria-label="Event details"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 8,
-              marginTop: 14,
-            }}
-          >
-            {EVENT_DETAILS.map((item) => (
-              <span
-                key={item.label}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "7px 14px",
-                  borderRadius: 9999,
-                  background: "#fff1e0",
-                  border: "1px solid #ffd9ad",
-                  color: "#242221",
-                  fontSize: "0.88rem",
-                  fontWeight: 600,
-                  fontFamily: "var(--font-poppins)",
-                }}
-              >
-                <span aria-hidden="true">{item.icon}</span>
-                <span>{item.label}</span>
-              </span>
-            ))}
-          </div>
         </header>
 
-        {/* Tab Switcher - Styled like the main Votage Register tabs */}
-        <nav
-          aria-label="Attendance tabs"
-          style={{
-            display: "inline-flex",
-            gap: 8,
-            marginBottom: 20,
-            background: "#ede5dc",
-            padding: "5px",
-            borderRadius: 14,
-          }}
-        >
+        {/* Tab Switcher */}
+        <nav aria-label="Attendance tabs" className="rls-tabs">
           <button
             onClick={() => switchTab("checkin")}
             type="button"
-            style={{
-              border: 0,
-              padding: "10px 22px",
-              borderRadius: 10,
-              fontSize: "0.95rem",
-              fontWeight: 700,
-              fontFamily: "var(--font-poppins)",
-              cursor: "pointer",
-              transition: "all 180ms ease",
-              background: activeTab === "checkin" ? "#ffffff" : "transparent",
-              color: activeTab === "checkin" ? "#242221" : "#6c655e",
-              boxShadow:
-                activeTab === "checkin" ? "0 4px 14px rgba(36, 34, 33, 0.08)" : "none",
-            }}
+            aria-pressed={activeTab === "checkin"}
+            className={`rls-tab${activeTab === "checkin" ? " rls-tab--active" : ""}`}
           >
             Check-in
           </button>
           <button
             onClick={() => switchTab("register")}
             type="button"
-            style={{
-              border: 0,
-              padding: "10px 22px",
-              borderRadius: 10,
-              fontSize: "0.95rem",
-              fontWeight: 700,
-              fontFamily: "var(--font-poppins)",
-              cursor: "pointer",
-              transition: "all 180ms ease",
-              background: activeTab === "register" ? "#ffffff" : "transparent",
-              color: activeTab === "register" ? "#242221" : "#6c655e",
-              boxShadow:
-                activeTab === "register" ? "0 4px 14px rgba(36, 34, 33, 0.08)" : "none",
-            }}
+            aria-pressed={activeTab === "register"}
+            className={`rls-tab${activeTab === "register" ? " rls-tab--active" : ""}`}
           >
             Registration
           </button>
         </nav>
 
         {/* Content Card */}
-        <div
-          style={{
-            border: "1px solid #e8e0d8",
-            borderRadius: 18,
-            background: "#ffffff",
-            boxShadow: "0 16px 42px rgba(36, 34, 33, 0.08)",
-            padding: activeTab === "checkin" ? 0 : 26,
-            overflow: "hidden",
-          }}
-        >
+        <div className={`rls-card ${activeTab === "checkin" ? "rls-card--chat" : "rls-card--form"}`}>
           {activeTab === "checkin" ? (
             /* =================== CHECK-IN TAB: Conversational Message Bot =================== */
             <ChatWidget
@@ -406,43 +232,15 @@ export function RecalibrateCheckinRegisterPortal({
             />
           ) : (
             /* =================== REGISTRATION TAB =================== */
-            <form onSubmit={handleRegistrationSubmit} style={{ display: "grid", gap: 16 }}>
+            <form onSubmit={handleRegistrationSubmit} className="rls-form">
               <div>
-                <h2
-                  style={{
-                    margin: "0 0 4px",
-                    fontSize: "1.25rem",
-                    color: "#242221",
-                    fontFamily: "var(--font-copperplate-bold)",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Save Your Seat
-                </h2>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: "0.92rem",
-                    color: "#6c655e",
-                    fontFamily: "var(--font-poppins)",
-                  }}
-                >
-                  Registration is free and only takes a minute.
-                </p>
+                <h3 className="rls-form__title">Save Your Seat</h3>
+                <p className="rls-form__hint">Registration is free and only takes a minute.</p>
               </div>
 
               {/* 1. Full name */}
-              <label style={{ display: "grid", gap: 7 }}>
-                <span
-                  style={{
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    color: "#242221",
-                    fontFamily: "var(--font-poppins)",
-                  }}
-                >
-                  Full name
-                </span>
+              <label className="rls-field">
+                <span className="rls-field__label">Full name</span>
                 <input
                   type="text"
                   required
@@ -455,41 +253,13 @@ export function RecalibrateCheckinRegisterPortal({
                     }
                   }}
                   placeholder="e.g. John Doe"
-                  style={{
-                    width: "100%",
-                    border: "1px solid #b3a79b",
-                    background: "#fafafa",
-                    borderRadius: 11,
-                    padding: "12px 14px",
-                    fontSize: "0.95rem",
-                    color: "#000000",
-                    fontFamily: "var(--font-poppins)",
-                    transition: "border-color 140ms ease, box-shadow 140ms ease",
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.outline = "none";
-                    e.currentTarget.style.borderColor = "#f80";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = "#b3a79b";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
+                  className="rls-input"
                 />
               </label>
 
               {/* 2. Phone number */}
-              <label style={{ display: "grid", gap: 7 }}>
-                <span
-                  style={{
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    color: "#242221",
-                    fontFamily: "var(--font-poppins)",
-                  }}
-                >
-                  Phone number
-                </span>
+              <label className="rls-field">
+                <span className="rls-field__label">Phone number</span>
                 <input
                   type="tel"
                   required
@@ -502,42 +272,14 @@ export function RecalibrateCheckinRegisterPortal({
                     }
                   }}
                   placeholder="e.g. 0801 234 5678"
-                  style={{
-                    width: "100%",
-                    border: "1px solid #b3a79b",
-                    background: "#fafafa",
-                    borderRadius: 11,
-                    padding: "12px 14px",
-                    fontSize: "0.95rem",
-                    color: "#000000",
-                    fontFamily: "var(--font-poppins)",
-                    transition: "border-color 140ms ease, box-shadow 140ms ease",
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.outline = "none";
-                    e.currentTarget.style.borderColor = "#f80";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = "#b3a79b";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
+                  className="rls-input"
                 />
               </label>
 
-              {/* 3. How did you hear about the program (ONLY dropdown) */}
-              <label style={{ display: "grid", gap: 7 }}>
-                <span
-                  style={{
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    color: "#242221",
-                    fontFamily: "var(--font-poppins)",
-                  }}
-                >
-                  How did you hear about us
-                </span>
-                <div style={{ position: "relative", width: "100%" }}>
+              {/* 3. How did you hear about the program (dropdown) */}
+              <label className="rls-field">
+                <span className="rls-field__label">How did you hear about us</span>
+                <div className="rls-select-wrap">
                   <select
                     required
                     value={howDidYouHear}
@@ -548,28 +290,7 @@ export function RecalibrateCheckinRegisterPortal({
                         setRegMessage("");
                       }
                     }}
-                    style={{
-                      width: "100%",
-                      border: "1px solid #b3a79b",
-                      background: "#fafafa",
-                      borderRadius: 11,
-                      padding: "12px 38px 12px 14px",
-                      fontSize: "0.95rem",
-                      color: howDidYouHear ? "#000000" : "#6c655e",
-                      fontFamily: "var(--font-poppins)",
-                      appearance: "none",
-                      cursor: "pointer",
-                      transition: "border-color 140ms ease, box-shadow 140ms ease",
-                    }}
-                    onFocus={(e) => {
-                      e.currentTarget.style.outline = "none";
-                      e.currentTarget.style.borderColor = "#f80";
-                      e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderColor = "#b3a79b";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
+                    className={`rls-select${howDidYouHear ? "" : " rls-select--placeholder"}`}
                   >
                     <option value="" disabled>
                       Select how you heard about us
@@ -580,36 +301,17 @@ export function RecalibrateCheckinRegisterPortal({
                       </option>
                     ))}
                   </select>
-                  <div
-                    style={{
-                      position: "absolute",
-                      right: 14,
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      pointerEvents: "none",
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    <svg fill="#f80" height="10" viewBox="0 0 12 10" width="12">
+                  <span className="rls-select-chevron" aria-hidden="true">
+                    <svg fill="#ff9a11" height="10" viewBox="0 0 12 10" width="12">
                       <path d="M6 10L0 0h12L6 10z" />
                     </svg>
-                  </div>
+                  </span>
                 </div>
               </label>
 
-              {/* 4. Country and state (One input field typed by user) */}
-              <label style={{ display: "grid", gap: 7 }}>
-                <span
-                  style={{
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    color: "#242221",
-                    fontFamily: "var(--font-poppins)",
-                  }}
-                >
-                  Country and state
-                </span>
+              {/* 4. Country and state */}
+              <label className="rls-field">
+                <span className="rls-field__label">Country and state</span>
                 <input
                   type="text"
                   required
@@ -622,73 +324,15 @@ export function RecalibrateCheckinRegisterPortal({
                     }
                   }}
                   placeholder="e.g. Lagos, Nigeria"
-                  style={{
-                    width: "100%",
-                    border: "1px solid #b3a79b",
-                    background: "#fafafa",
-                    borderRadius: 11,
-                    padding: "12px 14px",
-                    fontSize: "0.95rem",
-                    color: "#000000",
-                    fontFamily: "var(--font-poppins)",
-                    transition: "border-color 140ms ease, box-shadow 140ms ease",
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.outline = "none";
-                    e.currentTarget.style.borderColor = "#f80";
-                    e.currentTarget.style.boxShadow = "0 0 0 3px rgba(255, 136, 0, 0.18)";
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.borderColor = "#b3a79b";
-                    e.currentTarget.style.boxShadow = "none";
-                  }}
+                  className="rls-input"
                 />
               </label>
 
               {/* Submit Button (circle arrow + SUBMIT pill design) */}
-              <div style={{ paddingTop: 8 }}>
-                <button
-                  type="submit"
-                  disabled={regState === "busy"}
-                  className="group"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 12,
-                    border: 0,
-                    background: "transparent",
-                    padding: 0,
-                    cursor: regState === "busy" ? "not-allowed" : "pointer",
-                    opacity: regState === "busy" ? 0.65 : 1,
-                    transition: "transform 120ms ease",
-                  }}
-                  onMouseDown={(e) => {
-                    if (regState !== "busy") e.currentTarget.style.transform = "scale(0.98)";
-                  }}
-                  onMouseUp={(e) => {
-                    e.currentTarget.style.transform = "scale(1)";
-                  }}
-                >
-                  <span
-                    style={{
-                      display: "flex",
-                      width: 52,
-                      height: 52,
-                      borderRadius: "50%",
-                      background: "#f80",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      boxShadow: "0 4px 14px rgba(255, 136, 0, 0.3)",
-                      transition: "background 150ms ease",
-                      flexShrink: 0,
-                    }}
-                  >
-                    <svg
-                      style={{ width: 22, height: 22, color: "#ffffff" }}
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
+              <div className="rls-submit-row">
+                <button type="submit" disabled={regState === "busy"} className="rls-submit">
+                  <span className="rls-submit__circle">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -697,30 +341,8 @@ export function RecalibrateCheckinRegisterPortal({
                       />
                     </svg>
                   </span>
-                  <span
-                    style={{
-                      display: "flex",
-                      height: 52,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: 9999,
-                      background: "#f80",
-                      padding: "0 36px",
-                      boxShadow: "0 4px 14px rgba(255, 136, 0, 0.3)",
-                      transition: "background 150ms ease",
-                    }}
-                  >
-                    <span
-                      style={{
-                        whiteSpace: "nowrap",
-                        fontFamily: "var(--font-poppins)",
-                        fontWeight: 600,
-                        fontSize: 16,
-                        letterSpacing: "0.06em",
-                        textTransform: "uppercase",
-                        color: "#ffffff",
-                      }}
-                    >
+                  <span className="rls-submit__pill">
+                    <span className="rls-submit__text">
                       {regState === "busy" ? "Submitting…" : "SUBMIT"}
                     </span>
                   </span>
