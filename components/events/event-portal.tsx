@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import ChatWidget from "@/components/ui/Chatwidget";
+import type { PortalEvent } from "@/lib/events/get-event";
 
 type FormState = "idle" | "busy" | "success" | "error";
 
-interface RecalibrateCheckinRegisterPortalProps {
+interface EventPortalProps {
+  event: PortalEvent;
   initialTab?: "checkin" | "register";
 }
 
@@ -25,17 +27,32 @@ const REFERRAL_OPTIONS = [
   "Other",
 ];
 
-export function RecalibrateCheckinRegisterPortal({
+export function EventPortal({
+  event,
   initialTab = "checkin",
-}: RecalibrateCheckinRegisterPortalProps) {
+}: EventPortalProps) {
+  const accent = event.accent;
+  const rgb = hexToRgb(accent);
+  const focusRing = `0 0 0 3px rgba(${rgb}, 0.18)`;
+  const accentShadow = `0 4px 14px rgba(${rgb}, 0.3)`;
+  const basePath = `/events/${event.slug}`;
+  const eventDetails = [
+    event.dateLabel && { icon: "📅", label: event.dateLabel },
+    event.timeLabel && { icon: "⏰", label: event.timeLabel },
+    event.location && { icon: "📍", label: event.location },
+  ].filter(Boolean) as { icon: string; label: string }[];
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState<"checkin" | "register">(initialTab);
+  const [activeTab, setActiveTab] = useState<"checkin" | "register">(
+    initialTab,
+  );
 
   // Registration state
   const [fullName, setFullName] = useState("");
   const [regPhone, setRegPhone] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [answers, setAnswers] = useState<Record<string, boolean>>({});
   const [howDidYouHear, setHowDidYouHear] = useState("");
   const [countryAndState, setCountryAndState] = useState("");
   const [regState, setRegState] = useState<FormState>("idle");
@@ -70,7 +87,7 @@ export function RecalibrateCheckinRegisterPortal({
       params.delete("tab");
     }
     const query = params.toString();
-    router.replace(query ? `/recalibrate-leadership-summit?${query}` : "/recalibrate-leadership-summit");
+    router.replace(query ? `${basePath}?${query}` : basePath);
   }
 
   // Handle Registration submit
@@ -84,9 +101,16 @@ export function RecalibrateCheckinRegisterPortal({
       return;
     }
 
+    const trimmedEmail = regEmail.trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setRegState("error");
+      setRegMessage("Please enter a valid email address, or leave it blank.");
+      return;
+    }
+
     if (!howDidYouHear) {
       setRegState("error");
-      setRegMessage("Please select how you heard about the summit.");
+      setRegMessage("Please select how you heard about the event.");
       return;
     }
 
@@ -101,14 +125,26 @@ export function RecalibrateCheckinRegisterPortal({
     setIsDuplicate(false);
 
     try {
-      const res = await fetch("/api/recalibrate-leadership-summit/register", {
+      const res = await fetch(`/api/events/${event.slug}/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           full_name: fullName.trim(),
           phone_number: regPhone.trim(),
+          ...(trimmedEmail ? { email: trimmedEmail } : {}),
           heard_about_us: howDidYouHear,
           state_country: countryAndState.trim(),
+          ...(event.registrationQuestions.length > 0
+            ? {
+                // Every question is sent, so an unticked box is saved as an explicit "no".
+                responses: Object.fromEntries(
+                  event.registrationQuestions.map((q) => [
+                    q.id,
+                    Boolean(answers[q.id]),
+                  ]),
+                ),
+              }
+            : {}),
         }),
       });
 
@@ -121,27 +157,35 @@ export function RecalibrateCheckinRegisterPortal({
         setRegState("success");
         setIsDuplicate(false);
         setRegMessage(
-          data?.detail || "Registration successful! Welcome to Recalibrate Leadership Summit 2027."
+          data?.detail || `Registration successful! Welcome to ${event.name}.`,
         );
         setFullName("");
         setRegPhone("");
+        setRegEmail("");
         setHowDidYouHear("");
         setCountryAndState("");
+        setAnswers({});
       } else if (res.status === 409) {
         setRegState("error");
         setIsDuplicate(true);
         setRegMessage(
-          data?.detail || "You are already registered for this event! You can proceed directly to check-in."
+          data?.detail ||
+            "You are already registered for this event! You can proceed directly to check-in.",
         );
       } else {
         setRegState("error");
         setIsDuplicate(false);
-        setRegMessage(data?.detail || "Registration failed. Please check your details and try again.");
+        setRegMessage(
+          data?.detail ||
+            "Registration failed. Please check your details and try again.",
+        );
       }
     } catch {
       setRegState("error");
       setIsDuplicate(false);
-      setRegMessage("Network error. Please check your connection and try again.");
+      setRegMessage(
+        "Network error. Please check your connection and try again.",
+      );
     }
   }
 
@@ -183,15 +227,18 @@ export function RecalibrateCheckinRegisterPortal({
       <div className="rls-shell">
         <Link href="/" className="rls-back">
           <span aria-hidden="true">&larr;</span>
-          <span>Back to Home</span>
+          <span>{event.backLabel}</span>
         </Link>
 
         <header className="rls-portal-head">
-          <p className="rls-eyebrow">The Executive Forum &middot; 09 January 2027</p>
+          <p className="rls-eyebrow">
+            The Executive Forum &middot; 09 January 2027
+          </p>
           <h2 className="rls-portal-title">Check-in &amp; Registration</h2>
           <p className="rls-portal-lead">
-            Already registered? Use the <strong>Check-in</strong> tab to mark your attendance.
-            Joining us for the summit? Use the <strong>Registration</strong> tab to save your seat.
+            Already registered? Use the <strong>Check-in</strong> tab to mark
+            your attendance. Joining us? Use the <strong>Registration</strong>{" "}
+            tab to save your seat.
           </p>
         </header>
 
@@ -216,13 +263,15 @@ export function RecalibrateCheckinRegisterPortal({
         </nav>
 
         {/* Content Card */}
-        <div className={`rls-card ${activeTab === "checkin" ? "rls-card--chat" : "rls-card--form"}`}>
+        <div
+          className={`rls-card ${activeTab === "checkin" ? "rls-card--chat" : "rls-card--form"}`}
+        >
           {activeTab === "checkin" ? (
             /* =================== CHECK-IN TAB: Conversational Message Bot =================== */
             <ChatWidget
-              apiUrl="/api/recalibrate-leadership-summit/checkin"
-              title="Recalibrate Summit Check-in Assistant"
-              welcomeMessage={`Hi! 👋 I'm here to help you check in for Recalibrate Leadership Summit 2027.\n\nPlease type your registered phone number to get started (e.g. 08012345678).\n\n`}
+              apiUrl={`/api/events/${event.slug}/checkin`}
+              title={`${event.name} Check-in`}
+              welcomeMessage={`Hi! 👋 I'm here to help you check in for ${event.name}.\n\nPlease type your registered phone number to get started (e.g. 08012345678).\n\n`}
               containerStyle={{
                 minHeight: "clamp(480px, 68dvh, 620px)",
                 height: "clamp(480px, 68dvh, 620px)",
@@ -235,7 +284,9 @@ export function RecalibrateCheckinRegisterPortal({
             <form onSubmit={handleRegistrationSubmit} className="rls-form">
               <div>
                 <h3 className="rls-form__title">Save Your Seat</h3>
-                <p className="rls-form__hint">Registration is free and only takes a minute.</p>
+                <p className="rls-form__hint">
+                  Registration is free and only takes a minute.
+                </p>
               </div>
 
               {/* 1. Full name */}
@@ -278,7 +329,9 @@ export function RecalibrateCheckinRegisterPortal({
 
               {/* 3. How did you hear about the program (dropdown) */}
               <label className="rls-field">
-                <span className="rls-field__label">How did you hear about us</span>
+                <span className="rls-field__label">
+                  How did you hear about us
+                </span>
                 <div className="rls-select-wrap">
                   <select
                     required
@@ -302,7 +355,12 @@ export function RecalibrateCheckinRegisterPortal({
                     ))}
                   </select>
                   <span className="rls-select-chevron" aria-hidden="true">
-                    <svg fill="#ff9a11" height="10" viewBox="0 0 12 10" width="12">
+                    <svg
+                      fill="#ff9a11"
+                      height="10"
+                      viewBox="0 0 12 10"
+                      width="12"
+                    >
                       <path d="M6 10L0 0h12L6 10z" />
                     </svg>
                   </span>
@@ -328,9 +386,87 @@ export function RecalibrateCheckinRegisterPortal({
                 />
               </label>
 
+              {/* 6. Event-specific yes/no questions (configured in lib/events/config.ts) */}
+              {event.registrationQuestions.map((q) => {
+                const checked = Boolean(answers[q.id]);
+                return (
+                  <fieldset
+                    key={q.id}
+                    style={{
+                      border: 0,
+                      margin: 0,
+                      padding: 0,
+                      display: "grid",
+                      gap: 7,
+                    }}
+                  >
+                    {q.question && (
+                      <legend
+                        style={{
+                          padding: 0,
+                          marginBottom: 7,
+                          fontSize: "0.88rem",
+                          fontWeight: 700,
+                          color: "#242221",
+                          fontFamily: "var(--font-poppins)",
+                        }}
+                      >
+                        {q.question}
+                      </legend>
+                    )}
+                    <label
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 12,
+                        cursor: "pointer",
+                        border: `1px solid ${checked ? accent : "#b3a79b"}`,
+                        background: checked ? `rgba(${rgb}, 0.06)` : "#fafafa",
+                        borderRadius: 11,
+                        padding: "12px 14px",
+                        transition:
+                          "border-color 140ms ease, background 140ms ease",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={(e) =>
+                          setAnswers((prev) => ({
+                            ...prev,
+                            [q.id]: e.target.checked,
+                          }))
+                        }
+                        style={{
+                          width: 20,
+                          height: 20,
+                          margin: 0,
+                          flexShrink: 0,
+                          accentColor: accent,
+                          cursor: "pointer",
+                        }}
+                      />
+                      <span
+                        style={{
+                          fontSize: "0.95rem",
+                          color: "#242221",
+                          fontFamily: "var(--font-poppins)",
+                        }}
+                      >
+                        {q.label}
+                      </span>
+                    </label>
+                  </fieldset>
+                );
+              })}
+
               {/* Submit Button (circle arrow + SUBMIT pill design) */}
               <div className="rls-submit-row">
-                <button type="submit" disabled={regState === "busy"} className="rls-submit">
+                <button
+                  type="submit"
+                  disabled={regState === "busy"}
+                  className="rls-submit"
+                >
                   <span className="rls-submit__circle">
                     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path

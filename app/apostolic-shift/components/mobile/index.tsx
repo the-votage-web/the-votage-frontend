@@ -43,7 +43,7 @@ function AkarIconsArrowRight() {
 function Frame23() {
   return (
     <Link
-      href="/apostolic-shift/checkin?tab=registration"
+      href="/events/apostolic-shift-2026?tab=registration"
       className="content-stretch flex gap-1.5 items-center justify-center p-1.5 relative shrink-0 cursor-pointer"
     >
       <p className="[word-break:break-word] font-['Poppins:SemiBold',sans-serif] leading-normal not-italic relative shrink-0 text-[12px] text-center text-white">{`Join us for a time of intense Prayer and Worship `}</p>
@@ -122,7 +122,7 @@ function Frame18() {
       <Frame24 />
       <Frame19 />
       <Link
-        href="/apostolic-shift/checkin?tab=registration"
+        href="/events/apostolic-shift-2026?tab=registration"
         className="bg-[#f80] hover:bg-[#ff9500] cursor-pointer h-13 rounded-[36px] px-9 flex items-center justify-center shadow-lg transition-colors mt-2"
         data-name="CTA"
       >
@@ -194,7 +194,7 @@ function NavigationBar() {
             Give
           </a>
           <Link
-            href="/apostolic-shift/checkin?tab=registration"
+            href="/events/apostolic-shift-2026?tab=registration"
             onClick={() => setMenuOpen(false)}
             className="bg-[#f80] text-center text-white py-2.5 rounded-full font-medium mt-2 w-full cursor-pointer hover:bg-[#ff9500] transition-colors block"
           >
@@ -456,13 +456,13 @@ function Register() {
       <Frame34 />
       <div className="flex flex-col gap-3.5 w-full">
         <Link
-          href="/apostolic-shift/checkin?tab=registration"
+          href="/events/apostolic-shift-2026?tab=registration"
           className="flex h-13 items-center justify-center rounded-full bg-[#f80] hover:bg-[#ff9500] px-8 shadow-md transition-all text-white font-['Poppins:Medium',sans-serif] text-[16px] uppercase tracking-wider text-center"
         >
           <span>Register Now &rarr;</span>
         </Link>
         <Link
-          href="/apostolic-shift/checkin"
+          href="/events/apostolic-shift-2026"
           className="font-['Poppins:Regular',sans-serif] text-[13px] text-[#5c5854] text-center hover:text-[#f80] transition-colors"
         >
           Already registered? <strong>Check in here &rarr;</strong>
@@ -944,8 +944,8 @@ function Container1() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col font-['Arial:Regular',sans-serif] gap-3 items-start justify-center leading-normal min-w-px not-italic relative text-[16px] text-white whitespace-nowrap" data-name="Container">
       <a href="#about" onClick={(e) => { e.preventDefault(); scrollToMobile("about"); }} className="relative shrink-0 hover:underline cursor-pointer">About</a>
-      <Link href="/apostolic-shift/checkin?tab=registration" className="relative shrink-0 hover:underline cursor-pointer">Register</Link>
-      <Link href="/apostolic-shift/checkin" className="relative shrink-0 hover:underline cursor-pointer">Check-in</Link>
+      <Link href="/events/apostolic-shift-2026?tab=registration" className="relative shrink-0 hover:underline cursor-pointer">Register</Link>
+      <Link href="/events/apostolic-shift-2026" className="relative shrink-0 hover:underline cursor-pointer">Check-in</Link>
       <a href="#volunteer" onClick={(e) => { e.preventDefault(); scrollToMobile("volunteer"); }} className="relative shrink-0 hover:underline cursor-pointer">Volunteer</a>
       <a href="#give" onClick={(e) => { e.preventDefault(); scrollToMobile("give"); }} className="relative shrink-0 hover:underline cursor-pointer">Give</a>
     </div>
