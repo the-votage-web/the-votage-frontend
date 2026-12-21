@@ -27,6 +27,21 @@ const REFERRAL_OPTIONS = [
   "Other",
 ];
 
+/** "#1742b7" → "23, 66, 183" for use inside rgba(). */
+function hexToRgb(hex: string): string {
+  const full = hex.replace("#", "").trim();
+  const normalized =
+    full.length === 3
+      ? full
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : full;
+  if (!/^[0-9a-fA-F]{6}$/.test(normalized)) return "0, 0, 0";
+  const value = parseInt(normalized, 16);
+  return `${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}`;
+}
+
 export function EventPortal({
   event,
   initialTab = "checkin",

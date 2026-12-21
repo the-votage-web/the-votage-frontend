@@ -1,7 +1,7 @@
 import { Archivo_Black, Barlow_Condensed, Playfair_Display } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
-import { RecalibrateSummitHero } from "./components/recalibrate-summit-hero";
-import "./components/recalibrate-summit.css";
+import { RecalibrateSummitHero } from "@/components/events/recalibrate-summit-hero";
+import "@/components/events/recalibrate-summit.css";
 
 // Flyer wordmark face — heavy grotesk for RECALIBRATE
 const archivoBlack = Archivo_Black({
@@ -27,18 +27,25 @@ const barlowCondensed = Barlow_Condensed({
   display: "swap",
 });
 
-export default function RecalibrateLeadershipSummitLayout({
+const SUMMIT_SLUG = "recalibrate-leadership-summit-2027";
+
+export default async function EventLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ slug: string }>;
 }>) {
+  const { slug } = await params;
+  const isSummit = slug === SUMMIT_SLUG;
+
   return (
     <div
       className={`${archivoBlack.variable} ${playfair.variable} ${barlowCondensed.variable} rls-root`}
     >
-      <RecalibrateSummitHero />
+      {isSummit && <RecalibrateSummitHero />}
       {children}
-      <Footer />
+      {isSummit && <Footer />}
     </div>
   );
 }

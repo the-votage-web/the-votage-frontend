@@ -25,7 +25,7 @@ export default async function EventPage({ params }: Props) {
   if (!event) notFound();
 
   return (
-    <Suspense fallback={<div style={{ minHeight: "100dvh", background: "#fffaf7" }} />}>
+    <Suspense fallback={<div style={{ minHeight: "100dvh", background: "#012093" }} />}>
       <EventPortal event={event} initialTab="checkin" />
     </Suspense>
   );
