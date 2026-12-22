@@ -420,9 +420,10 @@ export function EventPortal({
                         style={{
                           padding: 0,
                           marginBottom: 7,
-                          fontSize: "0.88rem",
-                          fontWeight: 700,
-                          color: "#242221",
+                          fontSize: "0.82rem",
+                          fontWeight: 600,
+                          letterSpacing: "0.04em",
+                          color: "#ffffff",
                           fontFamily: "var(--font-poppins)",
                         }}
                       >
@@ -435,8 +436,10 @@ export function EventPortal({
                         alignItems: "center",
                         gap: 12,
                         cursor: "pointer",
-                        border: `1px solid ${checked ? accent : "#b3a79b"}`,
-                        background: checked ? `rgba(${rgb}, 0.06)` : "#fafafa",
+                        border: `1px solid ${checked ? accent : "rgba(64, 156, 240, 0.45)"}`,
+                        background: checked
+                          ? `rgba(${rgb}, 0.22)`
+                          : "rgba(255, 255, 255, 0.06)",
                         borderRadius: 11,
                         padding: "12px 14px",
                         transition:
@@ -464,7 +467,7 @@ export function EventPortal({
                       <span
                         style={{
                           fontSize: "0.95rem",
-                          color: "#242221",
+                          color: "#ffffff",
                           fontFamily: "var(--font-poppins)",
                         }}
                       >
