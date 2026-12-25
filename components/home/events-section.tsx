@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Calendar, Clock, MapPin } from 'lucide-react';
 import type { EventItem } from '@/lib/contentful';
 
@@ -37,52 +38,79 @@ export const EventsSection = ({ events = defaultEvents }: EventsSectionProps) =>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {events.map((event) => (
-            <div
-              key={event.id}
-              className="bg-white rounded-lg shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition-shadow duration-300 p-3 flex flex-col gap-4 group"
-            >
-              <div className="aspect-[4/5] w-full overflow-hidden rounded relative bg-gray-200">
-                <Image
-                  src={event.image}
-                  alt={event.title}
-                  fill
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  unoptimized
-                />
-              </div>
-              <div className="px-3 pb-5 pt-1">
-                <h3 className="font-copperplate text-xl text-black leading-tight mb-1.5">{event.title}</h3>
-                <p className="font-copperplate text-sm text-[#4E4E4E] leading-snug mb-4">{event.subtitle}</p>
+          {events.map((event) => {
+            const cardClass =
+              'bg-white rounded-lg shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-xl transition-shadow duration-300 p-3 flex flex-col gap-4 group';
+            const cardBody = (
+              <>
+                <div className="aspect-[4/5] w-full overflow-hidden rounded relative bg-gray-200">
+                  <Image
+                    src={event.image}
+                    alt={event.title}
+                    fill
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized
+                  />
+                </div>
+                <div className="px-3 pb-5 pt-1">
+                  <h3 className="font-copperplate text-xl text-black leading-tight mb-1.5">{event.title}</h3>
+                  <p className="font-copperplate text-sm text-[#4E4E4E] leading-snug mb-4">{event.subtitle}</p>
 
-                {/* Practical details, separated from the billing above so the
-                    card reads as "what it is" then "when and where". */}
-                <dl className="border-t border-gray-100 pt-3 flex flex-col gap-2">
-                  <div className="flex items-start gap-2">
-                    <Calendar className="w-3.5 h-3.5 mt-px shrink-0 text-[#9A9A9A]" aria-hidden="true" />
-                    <dd className="font-body text-xs text-black leading-snug">{event.date}</dd>
-                  </div>
-
-                  {event.time && (
+                  {/* Practical details, separated from the billing above so the
+                      card reads as "what it is" then "when and where". */}
+                  <dl className="border-t border-gray-100 pt-3 flex flex-col gap-2">
                     <div className="flex items-start gap-2">
-                      <Clock className="w-3.5 h-3.5 mt-px shrink-0 text-[#9A9A9A]" aria-hidden="true" />
-                      <dd className="font-body text-xs text-[#4E4E4E] leading-snug">{event.time}</dd>
+                      <Calendar className="w-3.5 h-3.5 mt-px shrink-0 text-[#9A9A9A]" aria-hidden="true" />
+                      <dd className="font-body text-xs text-black leading-snug">{event.date}</dd>
                     </div>
-                  )}
 
-                  {event.location && (
-                    <div className="flex items-start gap-2">
-                      <MapPin className="w-3.5 h-3.5 mt-px shrink-0 text-[#9A9A9A]" aria-hidden="true" />
-                      <dd className="font-body text-xs text-[#4E4E4E] leading-snug">
-                        {event.location}
-                      </dd>
-                    </div>
+                    {event.time && (
+                      <div className="flex items-start gap-2">
+                        <Clock className="w-3.5 h-3.5 mt-px shrink-0 text-[#9A9A9A]" aria-hidden="true" />
+                        <dd className="font-body text-xs text-[#4E4E4E] leading-snug">{event.time}</dd>
+                      </div>
+                    )}
+
+                    {event.location && (
+                      <div className="flex items-start gap-2">
+                        <MapPin className="w-3.5 h-3.5 mt-px shrink-0 text-[#9A9A9A]" aria-hidden="true" />
+                        <dd className="font-body text-xs text-[#4E4E4E] leading-snug">
+                          {event.location}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  {event.href && (
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold text-[#012093]">
+                      Explore the summit
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                      >
+                        &rarr;
+                      </span>
+                    </span>
                   )}
-                </dl>
+                </div>
+              </>
+            );
+
+            return event.href ? (
+              <Link
+                key={event.id}
+                href={event.href}
+                className={`${cardClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#012093]`}
+              >
+                {cardBody}
+              </Link>
+            ) : (
+              <div key={event.id} className={cardClass}>
+                {cardBody}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

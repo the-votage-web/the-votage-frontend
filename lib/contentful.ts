@@ -1,3 +1,5 @@
+import { RECALIBRATE_EVENT } from "@/lib/events/recalibrate";
+
 // Server-side Contentful content fetching for the home page hero and events
 // list. Hits the Content Delivery REST API directly with `fetch` (rather than
 // the `contentful` SDK) so we can use Next's `next: { revalidate }` cache
@@ -93,6 +95,8 @@ export interface EventItem {
   time: string | null;
   location: string | null;
   image: string;
+  /** When set, the card links to a dedicated page (e.g. the Recalibrate landing page). */
+  href?: string;
 }
 
 const defaultEvents: EventItem[] = [
@@ -132,9 +136,22 @@ function textOrNull(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value : null;
 }
 
+// The summit has its own landing page (/recalibrate), so it is pinned to the
+// top of the home-page events list rather than managed through Contentful.
+const FEATURED_RECALIBRATE: EventItem = {
+  id: RECALIBRATE_EVENT.slug,
+  title: RECALIBRATE_EVENT.name,
+  subtitle: RECALIBRATE_EVENT.theme,
+  date: RECALIBRATE_EVENT.dateLabel,
+  time: RECALIBRATE_EVENT.timeLabel,
+  location: `${RECALIBRATE_EVENT.venueName}, Benin City`,
+  image: RECALIBRATE_EVENT.flyerSrc,
+  href: '/recalibrate',
+};
+
 export async function getEvents(): Promise<EventItem[]> {
   const data = await fetchEntries<EventFields>('event');
-  if (!data?.items?.length) return defaultEvents;
+  if (!data?.items?.length) return [FEATURED_RECALIBRATE, ...defaultEvents];
 
   const events = data.items
     .map((entry, index) => {
@@ -150,7 +167,11 @@ export async function getEvents(): Promise<EventItem[]> {
         image: image ?? defaultEvents[0].image,
       };
     })
-    .filter((event) => event.title);
+    .filter((event) => event.title)
+    .filter(
+      (event) =>
+        event.title.trim().toLowerCase() !== RECALIBRATE_EVENT.name.toLowerCase(),
+    );
 
-  return events.length ? events : defaultEvents;
+  return [FEATURED_RECALIBRATE, ...(events.length ? events : defaultEvents)];
 }
