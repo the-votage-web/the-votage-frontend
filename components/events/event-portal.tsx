@@ -342,7 +342,25 @@ export function EventPortal({
                 />
               </label>
 
-              {/* 3. How did you hear about the program (dropdown) */}
+              {/* 3. Email address (optional) */}
+              <label className="rls-field">
+                <span className="rls-field__label">Email address</span>
+                <input
+                  type="email"
+                  value={regEmail}
+                  onChange={(e) => {
+                    setRegEmail(e.target.value);
+                    if (regState === "error") {
+                      setRegState("idle");
+                      setRegMessage("");
+                    }
+                  }}
+                  placeholder="e.g. john@example.com"
+                  className="rls-input"
+                />
+              </label>
+
+              {/* 4. How did you hear about the program (dropdown) */}
               <label className="rls-field">
                 <span className="rls-field__label">
                   How did you hear about us
@@ -382,7 +400,7 @@ export function EventPortal({
                 </div>
               </label>
 
-              {/* 4. Country and state */}
+              {/* 5. Country and state */}
               <label className="rls-field">
                 <span className="rls-field__label">Country and state</span>
                 <input

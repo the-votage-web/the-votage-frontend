@@ -1,6 +1,8 @@
 import Image from "next/image";
 
-function CompassRose() {
+import { RecalibrateSummitCta } from "./recalibrate-summit-cta";
+
+export function CompassRose() {
   const ticks = Array.from({ length: 120 }, (_, i) => i);
 
   return (
@@ -117,6 +119,10 @@ export function RecalibrateSummitHero() {
           <p className="rls-hero__pitch">Building a vision that last</p>
           <span className="rls-chip rls-chip--sky" aria-hidden="true" />
           <span className="rls-chip rls-chip--orange" aria-hidden="true" />
+        </div>
+
+        <div className="rls-hero__actions">
+          <RecalibrateSummitCta />
         </div>
       </div>
     </header>
