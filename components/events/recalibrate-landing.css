@@ -1864,20 +1864,82 @@ html:has(.rll-root) {
 }
 
 @media (max-width: 640px) {
+  .rll-section {
+    padding-block: 56px;
+  }
+
+  /* Hero: centre the whole stack on phones */
   .rll-hero__inner {
+    gap: 38px;
     padding-block: 30px 56px;
   }
 
+  .rll-hero__copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .rll-hero__topline {
+    justify-content: center;
+  }
+
+  .rll-hero__headline {
+    align-items: center;
+  }
+
   .rll-hero__title {
+    font-size: clamp(1.65rem, 9.4vw, 3.1rem);
     letter-spacing: -0.04em;
   }
 
   .rll-hero__subtitle {
+    align-self: center;
     letter-spacing: 0.12em;
   }
 
+  .rll-hero__pitch {
+    justify-content: center;
+    font-size: clamp(1.12rem, 5vw, 1.3rem);
+    text-align: center;
+  }
+
+  .rll-hero__lead {
+    margin-inline: auto;
+  }
+
+  .rll-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
   .rll-hero__actions .rll-btn {
-    flex: 1 1 auto;
+    flex: none;
+    width: 100%;
+  }
+
+  .rll-countdown {
+    justify-content: center;
+  }
+
+  .rll-countdown__unit {
+    align-items: center;
+    min-width: 0;
+    padding-right: 16px;
+    padding-left: 16px;
+    text-align: center;
+  }
+
+  .rll-countdown__unit:first-child {
+    padding-left: 0;
+  }
+
+  .rll-countdown__unit + .rll-countdown__unit {
+    padding-left: 16px;
+  }
+
+  .rll-countdown__unit:last-child {
+    padding-right: 0;
   }
 
   .rll-hero__poster-wrap {
@@ -1910,6 +1972,18 @@ html:has(.rll-root) {
     font-size: 0.82rem;
   }
 
+  /* Section intros: centre heading and supporting copy */
+  .rll-section-head {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .rll-section-head__copy {
+    align-items: center;
+    max-width: 46ch;
+    margin-inline: auto;
+  }
+
   .rll-speaker,
   .rll-speaker--feature {
     display: flex;
@@ -1924,17 +1998,92 @@ html:has(.rll-root) {
     border-bottom: 2px solid var(--rls-ink);
   }
 
+  .rll-speaker__body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .rll-speaker__role {
+    margin-inline: auto;
+  }
+
+  .rll-speaker__bio {
+    max-width: 44ch;
+    margin-inline: auto;
+  }
+
+  .rll-speaker__more {
+    align-self: center;
+  }
+
   .rll-portrait__monogram {
     font-size: clamp(2.4rem, 12vw, 3.6rem);
   }
 
+  /* Vision pillars: stacked cards centred on the axis */
   .rll-pillars {
     grid-template-columns: 1fr;
   }
 
+  .rll-pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 0 28px;
+    text-align: center;
+  }
+
+  .rll-pillar__icon {
+    margin: 0 auto 14px;
+  }
+
+  .rll-pillar p {
+    max-width: 36ch;
+    margin-inline: auto;
+  }
+
+  /* Day 2 */
+  .rll-day2__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .rll-day2__lead {
+    margin-inline: auto;
+  }
+
+  .rll-day2__checklist {
+    width: fit-content;
+    max-width: 100%;
+    margin: 26px auto 0;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .rll-day2__note {
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+
   .rll-day2__cta {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+
+  .rll-day2__cta-sub {
+    max-width: 34ch;
+    margin-inline: auto;
+  }
+
+  .rll-day2__cta .rll-btn {
+    justify-content: center;
+    width: 100%;
   }
 
   .rll-agenda__item {
@@ -1951,13 +2100,26 @@ html:has(.rll-root) {
     left: 20px;
   }
 
+  .rll-venue__address {
+    text-align: center;
+  }
+
   .rll-venue__details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .rll-venue__detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
   .rll-venue__actions .rll-btn,
   .rll-cta__actions .rll-btn {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
   }
 
   .rll-modal {
