@@ -32,6 +32,8 @@ export const RECALIBRATE_EVENT = {
   href: "/events/recalibrate-leadership-summit-2027",
   /** Registration and check-in portal, kept separate from the landing page. */
   portalHref: "/events/portal/recalibrate-leadership-summit-2027",
+  /** Unlisted check-in URL — not linked anywhere on the site. */
+  checkinHref: "/checkin/recalibrate-2027",
   /** Direct link to the registration tab of the portal. */
   registerHref: "/events/portal/recalibrate-leadership-summit-2027?tab=registration",
   name: "Recalibrate Leadership Summit 2027",

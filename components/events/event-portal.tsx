@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import ChatWidget from "@/components/ui/Chatwidget";
 import type { PortalEvent } from "@/lib/events/get-event";
 
@@ -11,6 +11,8 @@ type FormState = "idle" | "busy" | "success" | "error";
 interface EventPortalProps {
   event: PortalEvent;
   initialTab?: "checkin" | "register";
+  /** Renders only this tab with no tab switcher or access to the other tab. */
+  lockedTab?: "checkin" | "register";
 }
 
 const REFERRAL_OPTIONS = [
@@ -45,6 +47,7 @@ function hexToRgb(hex: string): string {
 export function EventPortal({
   event,
   initialTab = "checkin",
+  lockedTab,
 }: EventPortalProps) {
   const accent = event.accent;
   const rgb = hexToRgb(accent);
@@ -59,13 +62,20 @@ export function EventPortal({
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [activeTab, setActiveTab] = useState<"checkin" | "register">(
-    initialTab,
-  );
+  const tabParam = searchParams.get("tab");
+  const activeTab: "checkin" | "register" =
+    lockedTab ??
+    (tabParam === "register" || tabParam === "registration"
+      ? "register"
+      : tabParam
+        ? "checkin"
+        : initialTab);
 
   // Registration state
   const [fullName, setFullName] = useState("");
-  const [regPhone, setRegPhone] = useState("");
+  const [regPhone, setRegPhone] = useState(
+    () => searchParams.get("phone") ?? "",
+  );
   const [regEmail, setRegEmail] = useState("");
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
   const [howDidYouHear, setHowDidYouHear] = useState("");
@@ -74,23 +84,8 @@ export function EventPortal({
   const [regMessage, setRegMessage] = useState("");
   const [isDuplicate, setIsDuplicate] = useState(false);
 
-  // Sync tab with URL search parameter
-  useEffect(() => {
-    const tabParam = searchParams.get("tab");
-    if (tabParam === "register" || tabParam === "registration") {
-      setActiveTab("register");
-    } else {
-      setActiveTab("checkin");
-    }
-
-    const p = searchParams.get("phone");
-    if (p) {
-      setRegPhone(p);
-    }
-  }, [searchParams]);
-
   function switchTab(tab: "checkin" | "register") {
-    setActiveTab(tab);
+    if (lockedTab) return;
     setRegState("idle");
     setRegMessage("");
     setIsDuplicate(false);
@@ -225,7 +220,7 @@ export function EventPortal({
             </div>
             <div className="rls-banner__body">{regMessage}</div>
 
-            {isDuplicate && (
+            {isDuplicate && !lockedTab && (
               <button
                 className="rls-banner__action"
                 onClick={() => switchTab("checkin")}
@@ -249,33 +244,55 @@ export function EventPortal({
           <p className="rls-eyebrow">
             The Executive Forum &middot; 09 January 2027
           </p>
-          <h2 className="rls-portal-title">Check-in &amp; Registration</h2>
+          <h2 className="rls-portal-title">
+            {lockedTab === "checkin"
+              ? "Check-in"
+              : lockedTab === "register"
+                ? "Registration"
+                : "Check-in & Registration"}
+          </h2>
           <p className="rls-portal-lead">
-            Already registered? Use the <strong>Check-in</strong> tab to mark
-            your attendance. Joining us? Use the <strong>Registration</strong>{" "}
-            tab to save your seat.
+            {lockedTab === "checkin" ? (
+              <>
+                Already registered? Type your registered phone number below to
+                mark your attendance.
+              </>
+            ) : lockedTab === "register" ? (
+              <>
+                Save your seat below. Registration is free and only takes a
+                minute.
+              </>
+            ) : (
+              <>
+                Already registered? Use the <strong>Check-in</strong> tab to
+                mark your attendance. Joining us? Use the{" "}
+                <strong>Registration</strong> tab to save your seat.
+              </>
+            )}
           </p>
         </header>
 
         {/* Tab Switcher */}
-        <nav aria-label="Attendance tabs" className="rls-tabs">
-          <button
-            onClick={() => switchTab("checkin")}
-            type="button"
-            aria-pressed={activeTab === "checkin"}
-            className={`rls-tab${activeTab === "checkin" ? " rls-tab--active" : ""}`}
-          >
-            Check-in
-          </button>
-          <button
-            onClick={() => switchTab("register")}
-            type="button"
-            aria-pressed={activeTab === "register"}
-            className={`rls-tab${activeTab === "register" ? " rls-tab--active" : ""}`}
-          >
-            Registration
-          </button>
-        </nav>
+        {!lockedTab && (
+          <nav aria-label="Attendance tabs" className="rls-tabs">
+            <button
+              onClick={() => switchTab("checkin")}
+              type="button"
+              aria-pressed={activeTab === "checkin"}
+              className={`rls-tab${activeTab === "checkin" ? " rls-tab--active" : ""}`}
+            >
+              Check-in
+            </button>
+            <button
+              onClick={() => switchTab("register")}
+              type="button"
+              aria-pressed={activeTab === "register"}
+              className={`rls-tab${activeTab === "register" ? " rls-tab--active" : ""}`}
+            >
+              Registration
+            </button>
+          </nav>
+        )}
 
         {/* Content Card */}
         <div
