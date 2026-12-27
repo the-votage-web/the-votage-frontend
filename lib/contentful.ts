@@ -136,8 +136,9 @@ function textOrNull(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value : null;
 }
 
-// The summit has its own landing page (/recalibrate), so it is pinned to the
-// top of the home-page events list rather than managed through Contentful.
+// The summit has its own landing page (the flyer QR code link), so it is
+// pinned to the top of the home-page events list rather than managed through
+// Contentful.
 const FEATURED_RECALIBRATE: EventItem = {
   id: RECALIBRATE_EVENT.slug,
   title: RECALIBRATE_EVENT.name,
@@ -146,7 +147,7 @@ const FEATURED_RECALIBRATE: EventItem = {
   time: RECALIBRATE_EVENT.timeLabel,
   location: `${RECALIBRATE_EVENT.venueName}, Benin City`,
   image: RECALIBRATE_EVENT.flyerSrc,
-  href: '/recalibrate',
+  href: RECALIBRATE_EVENT.href,
 };
 
 export async function getEvents(): Promise<EventItem[]> {

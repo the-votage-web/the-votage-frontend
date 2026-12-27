@@ -9,6 +9,8 @@ import {
   type PointerEvent,
 } from "react";
 
+import { RECALIBRATE_EVENT } from "@/lib/events/recalibrate";
+
 interface Ripple {
   id: number;
   x: number;
@@ -53,7 +55,7 @@ export function RecalibrateSummitCta() {
 
   return (
     <Link
-      href="/recalibrate"
+      href={RECALIBRATE_EVENT.href}
       className="rls-hero__cta"
       onPointerDown={handlePointerDown}
     >

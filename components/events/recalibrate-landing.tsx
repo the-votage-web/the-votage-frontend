@@ -3,9 +3,7 @@ import Link from "next/link";
 import {
   BriefcaseBusiness,
   Compass,
-  Dumbbell,
   HeartHandshake,
-  MessagesSquare,
   NotebookPen,
   Send,
   UsersRound,
@@ -27,13 +25,11 @@ const PILLAR_ICONS: Record<(typeof RECALIBRATE_PILLARS)[number]["icon"], LucideI
   family: HeartHandshake,
   finances: Wallet,
   friends: UsersRound,
-  fitness: Dumbbell,
   field: BriefcaseBusiness,
 };
 
 const DAY_TWO_ICONS: Record<(typeof RECALIBRATE_DAY_TWO.items)[number]["icon"], LucideIcon> = {
   lab: NotebookPen,
-  roundtable: MessagesSquare,
   circle: UsersRound,
   commissioning: Send,
 };
@@ -86,7 +82,7 @@ function SiteNav() {
   return (
     <header className="rll-nav">
       <div className="rll-container rll-nav__inner">
-        <Link href="/recalibrate" className="rll-nav__brand">
+        <a href="#top" className="rll-nav__brand">
           <span className="rll-nav__badge">
             <Image
               src="/img/logo.png"
@@ -100,7 +96,7 @@ function SiteNav() {
             <strong>Recalibrate</strong>
             <span>Leadership Summit 2027</span>
           </span>
-        </Link>
+        </a>
 
         <nav className="rll-nav__links" aria-label="Summit sections">
           <a href="#vision">Vision</a>
@@ -144,9 +140,9 @@ function Hero() {
           </p>
 
           <p className="rll-hero__lead">
-            One uncompromising day for leaders, builders and believers —
-            realigning faith, family, finances, friends, fitness and field
-            around a vision that outlives you.
+            One uncompromising day for leaders, builders and believers,
+            realigning faith, family, finances, friends and field around a
+            vision that outlives you.
           </p>
 
           <div className="rll-hero__actions">
@@ -180,7 +176,7 @@ function Hero() {
             />
             <Image
               src={RECALIBRATE_EVENT.flyerSrc}
-              alt="Recalibrate Leadership Summit 2027 flyer — 9 January 2027, 8:00 AM prompt, The Winlos Centre, Benin City"
+              alt="Recalibrate Leadership Summit 2027 flyer. 9 January 2027, 8:00 AM prompt, The Winlos Centre, Benin City"
               width={1006}
               height={1350}
               priority
@@ -205,7 +201,7 @@ function Ticker() {
   return (
     <div className="rll-ticker">
       <span className="sr-only">
-        Recalibrate Leadership Summit 2027 — Building a vision that lasts. 9
+        Recalibrate Leadership Summit 2027. Building a vision that lasts. 9
         January 2027, 8:00 AM prompt, The Winlos Centre, Benin City.
       </span>
       <div className="rll-ticker__track" aria-hidden="true">
@@ -236,13 +232,13 @@ function Vision() {
           </div>
           <div className="rll-section-head__copy">
             <p>
-              Every leader carries a compass. Left unchecked, it drifts —
+              Every leader carries a compass. Left unchecked, it drifts,
               pulled off course by noise, pressure and the urgent.
             </p>
             <p>
               <strong>Recalibrate</strong> is a summons to stop, take a fresh
               bearing and reset your life against true north. One day. Four
-              voices. Six arenas. A vision built to outlive you.
+              voices. Five arenas. A vision built to outlive you.
             </p>
           </div>
         </div>
@@ -278,10 +274,9 @@ function Speakers() {
           </div>
           <div className="rll-section-head__copy rll-section-head__copy--ink">
             <p>
-              Your hosts lead the day, joined by a pastor and IT professional,
-              a global lead pastor, and a comedian and content creator — each
-              bringing a different lens to a vision that lasts. Open any card
-              for the full bio.
+              Your hosts lead the day, our global pastor and quintessential
+              skit couple also known as The Winlos, set the course of day,
+              each bringing a different lens to a vision that lasts.
             </p>
           </div>
         </div>
@@ -371,7 +366,7 @@ function Venue() {
             <p>
               We gather at{" "}
               <strong>The Winlos Centre</strong>, by Ascend School, Airport
-              Road Extension, Benin City. Arrive early — the summit starts at
+              Road Extension, Benin City. Arrive early. The summit starts at
               8:00 AM prompt.
             </p>
           </div>
@@ -459,7 +454,7 @@ function RegisterCta() {
           Ready to <em>recalibrate?</em>
         </h2>
         <p className="rll-cta__lead">
-          Reserve your seat for the Recalibrate Leadership Summit 2027 — free
+          Reserve your seat for the Recalibrate Leadership Summit 2027. Free
           admission, Saturday 9 January 2027, The Winlos Centre, Benin City.
           And let us know if you will join us for Day 2.
         </p>
@@ -469,12 +464,6 @@ function RegisterCta() {
             className="rll-btn rll-btn--lime rll-btn--lg"
           >
             Reserve your seat <ArrowIcon />
-          </Link>
-          <Link
-            href={RECALIBRATE_EVENT.portalHref}
-            className="rll-btn rll-btn--ghost rll-btn--lg"
-          >
-            Check in on the day
           </Link>
         </div>
         <p className="rll-cta__note">
@@ -491,7 +480,7 @@ function RegisterCta() {
 
 export function RecalibrateLanding() {
   return (
-    <main className="rll-page">
+    <main id="top" className="rll-page">
       <SiteNav />
       <Hero />
       <Ticker />

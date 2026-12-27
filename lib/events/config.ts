@@ -3,9 +3,13 @@
  *
  * Event pages are driven by the events backend (votage-ai-assistant):
  * create an event there (POST /api/events) and it is immediately available at
- *   /events/<slug>                       → check-in + registration portal
- *   /events/<slug>?tab=registration      → opens on the registration tab
- *   /events/<slug>/register              → redirects to the registration tab
+ *   /events/<slug>                       → event landing/portal
+ *   /events/portal/<slug>                → check-in + registration portal
+ *   /events/portal/<slug>?tab=registration opens on the registration tab
+ *   /events/portal/<slug>/register       → redirects to the registration tab
+ *
+ * Use /events/portal/<slug> when /events/<slug> is reserved for a dedicated
+ * landing page (for example the Recalibrate summit's flyer QR code).
  *
  * No new page, component or API route is needed per event.
  * EVENT_OVERRIDES is OPTIONAL — only add an entry to tweak presentation
