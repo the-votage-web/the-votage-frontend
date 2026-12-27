@@ -50,20 +50,6 @@ const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
   RECALIBRATE_EVENT.venueFull
 )}&t=m&z=17&output=embed`;
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <path
-        d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function CheckIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
@@ -150,7 +136,7 @@ function Hero() {
               href={RECALIBRATE_EVENT.registerHref}
               className="rll-btn rll-btn--lime"
             >
-              Reserve your seat <ArrowIcon />
+              Reserve your seat
             </Link>
             <a href="#speakers" className="rll-btn rll-btn--ghost">
               Meet the speakers
@@ -342,7 +328,7 @@ function DayTwo() {
                 href={RECALIBRATE_EVENT.registerHref}
                 className="rll-btn rll-btn--orange"
               >
-                I&apos;m in for Day 2 <ArrowIcon />
+                I&apos;m in for Day 2
               </Link>
             </div>
           </div>
@@ -414,7 +400,7 @@ function Venue() {
                 rel="noopener noreferrer"
                 className="rll-btn rll-btn--ink"
               >
-                Get directions <ArrowIcon />
+                Get directions
               </a>
               <a
                 href={`tel:${RECALIBRATE_EVENT.enquiriesPhone}`}
@@ -463,7 +449,7 @@ function RegisterCta() {
             href={RECALIBRATE_EVENT.registerHref}
             className="rll-btn rll-btn--lime rll-btn--lg"
           >
-            Reserve your seat <ArrowIcon />
+            Reserve your seat
           </Link>
         </div>
         <p className="rll-cta__note">
