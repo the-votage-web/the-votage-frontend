@@ -919,6 +919,25 @@ html:has(.rll-root) {
   object-position: center 18%;
 }
 
+/* Cutout portraits: studio backdrop with a soft spotlight and ground band. */
+.rll-portrait--photo {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 20%, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, rgba(4, 16, 56, 0) 0 74%, rgba(4, 16, 56, 0.22) 74% 100%),
+    var(--p-bg);
+}
+
+.rll-portrait--photo .rll-portrait__block {
+  display: none;
+}
+
+.rll-portrait--photo .rll-portrait__img {
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 0 4%;
+  filter: drop-shadow(0 16px 18px rgba(4, 16, 56, 0.28));
+}
+
 .rll-portrait__monogram {
   position: absolute;
   inset: 0;

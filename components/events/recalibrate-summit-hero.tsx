@@ -1,7 +1,5 @@
 import Image from "next/image";
 
-import { RecalibrateSummitCta } from "./recalibrate-summit-cta";
-
 export function CompassRose() {
   const ticks = Array.from({ length: 120 }, (_, i) => i);
 
@@ -46,8 +44,8 @@ export function CompassRose() {
 
       <text className="rls-compass__text rls-compass__text--outer">
         <textPath href="#rls-compass-ring-outer" startOffset="0">
-          FAITH · FAMILY · FINANCES · FRIENDS · FITNESS · FIELD · FAITH · FAMILY · FINANCES ·
-          FRIENDS · FITNESS · FIELD ·
+          FAITH · FAMILY · FINANCES · FRIENDS · FIELD · FAITH · FAMILY · FINANCES · FRIENDS ·
+          FIELD · FAITH · FAMILY ·
         </textPath>
       </text>
       <text className="rls-compass__text rls-compass__text--inner">
@@ -119,10 +117,6 @@ export function RecalibrateSummitHero() {
           <p className="rls-hero__pitch">Building a vision that last</p>
           <span className="rls-chip rls-chip--sky" aria-hidden="true" />
           <span className="rls-chip rls-chip--orange" aria-hidden="true" />
-        </div>
-
-        <div className="rls-hero__actions">
-          <RecalibrateSummitCta />
         </div>
       </div>
     </header>
