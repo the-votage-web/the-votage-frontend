@@ -62,3 +62,10 @@ skills-lock.json
 
 # gstack workflow reference
 /gstack-workflow.md
+
+# livfit-redesign (standalone Vite + React app)
+/livfit-redesign/node_modules/
+/livfit-redesign/dist/
+/livfit-redesign/coverage/
+/livfit-redesign/.vite/
+/livfit-redesign/*.local

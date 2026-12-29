@@ -853,7 +853,7 @@ html:has(.rll-root) {
 
 .rll-speaker__portrait-wrap {
   position: relative;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-bottom: 2px solid var(--rls-ink);
   background: var(--rll-paper-deep);
@@ -932,9 +932,10 @@ html:has(.rll-root) {
 }
 
 .rll-portrait--photo .rll-portrait__img {
+  box-sizing: border-box;
   object-fit: contain;
   object-position: center bottom;
-  padding: 0 4%;
+  padding: 7% 6% 7%;
   filter: drop-shadow(0 16px 18px rgba(4, 16, 56, 0.28));
 }
 
@@ -954,26 +955,6 @@ html:has(.rll-root) {
   color: var(--rls-ink);
   text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35);
   word-break: break-word;
-}
-
-.rll-speaker__icon {
-  position: absolute;
-  z-index: 3;
-  top: 14px;
-  left: 14px;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 2px solid var(--rls-ink);
-  border-radius: 999px;
-  background: var(--rls-lime);
-  color: var(--rls-ink);
-}
-
-.rll-speaker__icon svg {
-  width: 20px;
-  height: 20px;
 }
 
 .rll-speaker__tag {
@@ -1064,7 +1045,7 @@ html:has(.rll-root) {
 .rll-speaker--feature {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   background: var(--rls-royal);
   color: #ffffff;
   box-shadow: 8px 8px 0 var(--rls-lime);
@@ -1076,9 +1057,54 @@ html:has(.rll-root) {
 
 .rll-speaker--feature .rll-speaker__portrait-wrap {
   aspect-ratio: auto;
-  min-height: 320px;
+  min-height: 360px;
   border-right: 2px solid var(--rls-ink);
   border-bottom: 0;
+}
+
+.rll-speaker--feature .rll-portrait--photo {
+  --p-bg: var(--rls-royal);
+}
+
+.rll-speaker--feature .rll-portrait--hosts {
+  overflow: hidden;
+}
+
+.rll-hosts__canvas {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  aspect-ratio: 1400 / 820;
+  transform: translateX(-50%);
+}
+
+.rll-hosts__person {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.rll-hosts__img {
+  z-index: 1;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Anwinli sits slightly behind and lower; Apst Ohis is in front and higher. */
+.rll-hosts__person--anwinli {
+  left: 43.571%;
+  bottom: -2.195%;
+  width: 55.571%;
+  height: 81.54%;
+}
+
+.rll-hosts__person--ohis {
+  left: 0;
+  z-index: 2;
+  width: 74.546%;
+  height: 86.03%;
 }
 
 .rll-speaker--feature .rll-speaker__body {

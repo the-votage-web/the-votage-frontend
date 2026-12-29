@@ -75,6 +75,8 @@ function SiteNav() {
               alt=""
               width={40}
               height={40}
+              preload
+              fetchPriority="high"
               aria-hidden="true"
             />
           </span>
@@ -165,7 +167,8 @@ function Hero() {
               alt="Recalibrate Leadership Summit 2027 flyer. 9 January 2027, 8:00 AM prompt, The Winlos Centre, Benin City"
               width={1006}
               height={1350}
-              priority
+              preload
+              fetchPriority="high"
               sizes="(max-width: 1020px) 88vw, 470px"
               className="rll-hero__poster-img"
             />

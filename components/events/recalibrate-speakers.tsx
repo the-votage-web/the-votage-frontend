@@ -2,33 +2,49 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import {
-  BookOpen,
-  BriefcaseBusiness,
-  HeartHandshake,
-  Mic,
-  type LucideIcon,
-} from "lucide-react";
-import type {
-  RecalibrateSpeaker,
-  RecalibrateSpeakerIcon,
-} from "@/lib/events/recalibrate";
+import type { RecalibrateSpeaker } from "@/lib/events/recalibrate";
 
-const SPEAKER_ICONS: Record<RecalibrateSpeakerIcon, LucideIcon> = {
-  hosts: HeartHandshake,
-  work: BriefcaseBusiness,
-  word: BookOpen,
-  comedy: Mic,
-};
-
-function SpeakerGlyph({ speaker }: { speaker: RecalibrateSpeaker }) {
-  const Icon = SPEAKER_ICONS[speaker.icon];
-  return <Icon strokeWidth={2} aria-hidden="true" focusable="false" />;
-}
+const HOST_PORTRAIT_LAYERS = [
+  { key: "anwinli", src: "/img/Anwinli.png", className: "rll-hosts__person--anwinli" },
+  { key: "ohis", src: "/img/Apst. Ohis (1).png", className: "rll-hosts__person--ohis" },
+] as const;
 
 function SpeakerPortrait({ speaker }: { speaker: RecalibrateSpeaker }) {
   const [failed, setFailed] = useState(false);
   const showPhoto = Boolean(speaker.image) && !failed;
+
+  if (speaker.feature) {
+    return (
+      <div
+        className={`rll-portrait rll-portrait--${speaker.accent} rll-portrait--photo rll-portrait--hosts`}
+        role="img"
+        aria-label={`Portrait of ${speaker.name}`}
+      >
+        {showPhoto ? (
+          <div className="rll-hosts__canvas">
+            {HOST_PORTRAIT_LAYERS.map((layer) => (
+              <span key={layer.key} className={`rll-hosts__person ${layer.className}`}>
+                <Image
+                  src={layer.src}
+                  alt=""
+                  fill
+                  preload
+                  fetchPriority="high"
+                  sizes="(max-width: 640px) 92vw, (max-width: 1020px) 42vw, 520px"
+                  className="rll-hosts__img"
+                  onError={() => setFailed(true)}
+                />
+              </span>
+            ))}
+          </div>
+        ) : (
+          <span className="rll-portrait__monogram" aria-hidden="true">
+            {speaker.initials}
+          </span>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div
@@ -41,6 +57,8 @@ function SpeakerPortrait({ speaker }: { speaker: RecalibrateSpeaker }) {
           src={speaker.image}
           alt={`Portrait of ${speaker.name}`}
           fill
+          preload
+          fetchPriority="high"
           sizes="(max-width: 640px) 92vw, (max-width: 1020px) 42vw, 30vw"
           className="rll-portrait__img"
           onError={() => setFailed(true)}
@@ -67,9 +85,6 @@ export function RecalibrateSpeakersGrid({
           className={`rll-speaker${speaker.feature ? " rll-speaker--feature" : ""}`}
         >
           <div className="rll-speaker__portrait-wrap">
-            <span className="rll-speaker__icon">
-              <SpeakerGlyph speaker={speaker} />
-            </span>
             <span className="rll-speaker__tag">{speaker.tag}</span>
             <SpeakerPortrait speaker={speaker} />
           </div>
