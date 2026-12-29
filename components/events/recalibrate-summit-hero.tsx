@@ -103,7 +103,8 @@ export function RecalibrateSummitHero() {
             alt="The Votage"
             width={112}
             height={112}
-            priority
+            preload
+            fetchPriority="high"
           />
         </div>
 

@@ -2,17 +2,14 @@
  * Recalibrate Leadership Summit 2027 landing page content.
  *
  * Edit this file to update speaker details, Day Two details and event facts.
- * Speaker photos are read from /public/img/recalibrate/speakers/*.jpg; the
- * page falls back to a designed monogram tile until a photo is present.
+ * Speaker photos are read from /public/img; the page falls back to a designed
+ * monogram tile until a photo is present.
  */
 
 export type RecalibrateAccent = "lime" | "orange" | "sky" | "yellow";
 
-export type RecalibrateSpeakerIcon = "hosts" | "work" | "word" | "comedy";
-
 export interface RecalibrateSpeaker {
   id: string;
-  icon: RecalibrateSpeakerIcon;
   name: string;
   /** Card tag, e.g. "Speaker" or "Hosts". */
   tag: string;
@@ -83,50 +80,46 @@ export const RECALIBRATE_PILLARS = [
 export const RECALIBRATE_SPEAKERS: RecalibrateSpeaker[] = [
   {
     id: "ohis-anwinli-ojeikere",
-    icon: "hosts",
     name: "Ohis & Anwinli Ojeikere",
     tag: "Hosts",
     role: "The Votage Church · Co-founders, The Winlos",
     shortBio:
       "Hosts of the Recalibrate Leadership Summit, leading The Votage Church and helping lead The Winlos, a global media ministry impacting millions.",
-    image: "",
+    image: "/img/recalibrate-hosts-ohis-front.png",
     initials: "O&A",
     accent: "yellow",
     feature: true,
   },
   {
     id: "blessed-uzochikwa",
-    icon: "work",
     name: "Pastor Blessed Uzochikwa",
     tag: "Speaker",
     role: "Pastor & IT Professional · The Waterbrook Church",
     shortBio:
       "A pastor, IT professional and media personality who helps people live out their faith with clarity and conviction in everyday life.",
-    image: "/img/Blessed.webp",
+    image: "/img/recalibrate/speakers/blessed-uzochikwa.webp",
     initials: "BU",
     accent: "lime",
   },
   {
     id: "shola-okodugha",
-    icon: "word",
     name: "Pst. Shola Okodugha",
     tag: "Speaker",
     role: "Global Lead Pastor · The New Church",
     shortBio:
       "Teacher of the Word and Global Lead Pastor of The New Church, raising a movement of people who shape culture through intentional discipleship.",
-    image: "/img/shola.png",
+    image: "/img/recalibrate/speakers/shola-okodugha.webp",
     initials: "SO",
     accent: "orange",
   },
   {
     id: "god-backed-guy",
-    icon: "comedy",
     name: "God Backed Guy",
     tag: "Speaker",
     role: "Comedian & Content Creator · Obinna Harrison Ejimogu",
     shortBio:
       "The comedic persona of Obinna Harrison Ejimogu, using sharp, relatable skits to teach Christian values and reach a digital generation.",
-    image: "/img/Godbackedguy.png",
+    image: "/img/recalibrate/speakers/god-backed-guy.webp",
     initials: "GB",
     accent: "sky",
   },

@@ -15,7 +15,8 @@ export const Logo = ({ className = "w-full h-full object-cover", alt = "Votage L
         className={className}
         width={150}
         height={150}
-        priority
+        loading="eager"
+        fetchPriority="high"
       />
     </div>
   );
